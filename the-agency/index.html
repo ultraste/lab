@@ -33,6 +33,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(27px,8vw,38px);line-height:1;letter-spacing:-.01em;text-shadow:3px 3px 0 var(--ink)}
 .lvb{display:inline-flex;align-items:center;gap:7px;margin-top:7px;background:var(--acc);color:var(--ink);font-weight:800;font-size:13px;padding:4px 11px;min-height:30px;border-radius:99px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
 .lvb svg{width:14px;height:14px;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.lvb.q{width:30px;justify-content:center;padding:0;font-weight:900;font-size:16px;margin-left:4px}
 .cal{flex:none;width:70px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);transform:rotate(4deg);text-align:center;overflow:hidden;line-height:1}
 .cal span{display:block;background:var(--hot);color:#fff;font-size:12px;font-weight:800;padding:4px 0;border-bottom:3px solid var(--ink)}
 .cal b{display:block;font-size:28px;font-weight:900;font-stretch:115%;padding:5px 0 1px}
@@ -40,7 +41,7 @@ h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(27px,8vw,38px);lin
 </style>
 <main>
 <header>
- <div><h1>The Agency</h1><button class="lvb" id="lvb" type="button" data-act="home"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h10"/></svg><span id="lvt">Menu</span></button></div>
+ <div><h1>The Agency</h1><button class="lvb" id="lvb" type="button" data-act="home"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h10"/></svg><span id="lvt">Menu</span></button> <button class="lvb q" type="button" data-act="help" aria-label="Come si gioca">?</button></div>
  <div class="cal" aria-label="Giorno"><span>Giorno</span><b id="day">–</b><small id="dlen">giorni</small></div>
 </header>
 
@@ -113,6 +114,11 @@ h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(27px,8vw,38px);lin
 .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:17px}
 .lvrow b{display:block;font-weight:900;font-size:17px}
 .lvrow small{display:block;color:var(--sub);font-weight:700;font-size:13px}
+.demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px;text-align:center;font-size:13px;font-weight:800;line-height:1.2}
+.demo svg{width:40px;height:40px;display:block;margin:0 auto 4px}
+.demo .bad{color:#d9402a}.demo .ok{color:#2b3bff}
+.how{margin:10px 0 0;padding-left:20px}
+.how li{margin:0 0 7px;font-size:15px;line-height:1.38}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;border:2px dashed #b9b9cc;color:#8b8ba3}
 .chip.on{border:2px solid var(--ink);background:#fff1b8;color:var(--ink)}
@@ -140,7 +146,7 @@ h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(27px,8vw,38px);lin
  <button id="L" type="button"></button>
  <button id="R" type="button"></button>
 </div>
-<p class="hint">Trascina la carta o usa le frecce. The Agency v1.0</p>
+<p class="hint">Trascina la carta o usa le frecce. The Agency v1.1</p>
 </main>
 <div id="toast" role="status"></div>
 
@@ -288,7 +294,7 @@ C:[
  {lv:1,w:"giulia",x:"Il cliente ha scritto alle 23:47. Rispondi tu?",l:["Domattina",{s:10,c:-10}],r:["Rispondo subito",{s:-10,c:10}]},
  {lv:1,w:"franca",x:"Siamo un'agenzia AI enabled. Domani fai tu un corso sull'AI a tutto il team?",l:["Sono solo uno stagista",{b:-10}],r:["Alle 9 in sala riunioni",{b:15,t:-10,s:-10}]},
  {lv:1,w:"ferri",x:"Possiamo fare la campagna con il budget dell'anno scorso? Che però era la metà.",l:["Con quel budget facciamo un volantino",{c:-15,t:5}],r:["Facciamo miracoli",{c:15,t:-10,s:-5}]},
- {lv:1,w:"marco",x:"Mandiamo il progetto ai premi. È piccolo, ma il video caso deve sembrare enorme.",l:["Non è un po' esagerato?",{b:-15,c:5}],r:["Musica epica e numeri vaghi",{b:15,t:5,s:-10}]},
+ {lv:1,w:"marco",x:"Mandiamo il progetto ai premi. È piccolo, ma il video case deve sembrare enorme.",l:["Non è un po' esagerato?",{b:-15,c:5}],r:["Musica epica e numeri vaghi",{b:15,t:5,s:-10}]},
  {lv:1,w:"sara",x:"Mi presenti tu la strategia al cliente? Io ho il dentista.",l:["Non sono pronto",{b:-10,t:-5}],r:["Ci penso io",{c:10,b:10,s:-15}]},
  {lv:1,w:"kevin",x:"Il cliente vuole sbarcare su TikTok. Facciamo un balletto noi?",l:["Assolutamente no",{c:-10,t:5}],r:["Tu balli, io filmo",{c:10,t:10,b:-10,f:"dance"}]},
  {lv:1,after:"dance",w:"franca",x:"Il tuo balletto ha fatto due milioni di views. Il cliente ne vuole uno a settimana.",l:["Mai più",{c:-15,s:5}],r:["Mi compro le scarpe nuove",{c:15,s:-10,b:5}]},
@@ -431,6 +437,7 @@ const JS={c:"Pranzo",t:"Pizze",b:"Report",s:"Weekend"};
 const JN={c:"Pranzo con il cliente",t:"Giro di pizze",b:"Report impeccabile",s:"Weekend offline"};
 const LVBG=["#ffd23f","#9ef0d0","#e3d4ff","#ffd9a8","#ffef9e"];
 const ENDN=LV.length*ORD.length;
+const EASE=[0.85,0.9,0.95,1,1];
 const $=id=>document.getElementById(id);
 const card=$("card"),Lb=$("L"),Rb=$("R"),ch=$("ch");
 
@@ -510,10 +517,13 @@ ${has("phone")?`<rect x="64" y="36" width="11" height="20" rx="3" fill="${INK}" 
 const hero=ks=>`<div class="grp">${ks.map(k=>face(P[k])).join("")}</div>`;
 
 // ---------- partita ----------
+const eff=(o,lv)=>{const r={};K.forEach(k=>{if(o[k])r[k]=Math.round(o[k]*EASE[lv-1])});return r};
 const newRun=(lv,path)=>{
- const g={lv,path:path||null,b:{c:50,t:50,b:50,s:50},day:1,deck:[],f:{},cur:-1,end:null,jo:[]};
+ const g={lv,path:path||null,b:{c:50,t:50,b:50,s:50},day:1,deck:[],f:{},cur:-1,end:null,jo:[K[Math.floor(Math.random()*4)]]};
  g.deck=shuffle(pool(g));g.cur=g.deck.shift();
- S.run=g;S.scr="play";PR.games++;saveP();render();pop();
+ S.run=g;S.scr="play";PR.games++;
+ if(!PR.tut){PR.tut=1;S.scr="help";S.back="play"}
+ saveP();render();pop();
 };
 const next=g=>{if(!g.deck.length)g.deck=shuffle(pool(g));g.cur=g.deck.shift()};
 const give=(k,why)=>{const g=G();if(g.jo.length>=MAXJ){toast("Hai già 3 jolly in tasca");return}g.jo.push(k);toast((why||"Jolly ottenuto")+": "+jFull(k))};
@@ -524,8 +534,8 @@ const useJ=i=>{
  toast(jFull(k)+": "+lbl(k).toLowerCase()+" più in equilibrio");
 };
 const choose=side=>{
- const g=G(),c=C[g.cur],o=(side<0?c.l:c.r)[1];
- K.forEach(k=>{const v=o[k];if(!v)return;g.b[k]=Math.max(0,Math.min(100,g.b[k]+v));flash(k,v>0)});
+ const g=G(),c=C[g.cur],o=(side<0?c.l:c.r)[1],e=eff(o,g.lv),was={...g.b};
+ K.forEach(k=>{const v=e[k];if(!v)return;g.b[k]=Math.max(0,Math.min(100,g.b[k]+v));flash(k,v>0)});
  if(o.f&&!g.f[o.f]){g.f[o.f]=1;C.forEach((x,i)=>{if(x.after==o.f&&fits(x,g))g.deck.splice(1+Math.floor(Math.random()*3),0,i)})}
  g.day++;
  const len=LV[g.lv-1].days;
@@ -539,6 +549,8 @@ const choose=side=>{
  }
  if(o.j)give(o.j);
  else if((g.day-1)%10==0)give(K[Math.floor(Math.random()*4)],`Giorno ${g.day-1} superato, jolly in regalo`);
+ const warn=K.find(k=>(g.b[k]<=20&&was[k]>20)||(g.b[k]>=80&&was[k]<80));
+ if(warn){const lo=g.b[warn]<=20,has=g.jo.length;toast(`Attenzione: ${lbl(warn).toLowerCase()} quasi ${lo?"vuoto":"pieno"}${has?". Usa un jolly!":""}`)}
  next(g);
 };
 const go=side=>{
@@ -562,7 +574,7 @@ const share=()=>{
 
 // ---------- schermate ----------
 const dots=side=>{
- const g=G(),c=g&&S.scr=="play"&&!g.end?C[g.cur]:null,o=side&&c?(side<0?c.l:c.r)[1]:{};
+ const g=G(),c=g&&S.scr=="play"&&!g.end?C[g.cur]:null,o=side&&c?eff((side<0?c.l:c.r)[1],g.lv):{};
  K.forEach(k=>{const v=o[k]||0;$("s-"+k).querySelector(".dot").className="dot"+(v?(Math.abs(v)>10?" big":" sm"):"")});
 };
 const showPick=dx=>{
@@ -578,7 +590,7 @@ const SCR={
  home(){
   const g=G(),cont=g&&!g.end,u=PR.unl;
   card.className="menu";
-  card.innerHTML=`<div class="por" style="background-color:#ffd23f">${hero(["giulia","franca","marco"])}</div><div class="txt"><h2>Sopravvivi all'agenzia</h2><p>Cinque livelli, da stagista a fondatore. Ogni carta è una scelta, ogni scelta ha un prezzo.</p>${cont?`<button class="big" type="button" data-act="resume">Continua: livello ${g.lv}, giorno ${g.day}</button>`:`<button class="big" type="button" data-act="intro" data-l="${u}">Gioca: livello ${u}, ${LV[u-1].t}</button>`}<div class="row"><button class="sm" type="button" data-act="levels">Carriera</button><button class="sm" type="button" data-act="board">Finali ${seenN()}/${ENDN}</button></div></div>`;
+  card.innerHTML=`<div class="por" style="background-color:#ffd23f">${hero(["giulia","franca","marco"])}</div><div class="txt"><h2>Sopravvivi all'agenzia</h2><p>Tieni le quattro icone a metà: mai vuote, mai piene. Cinque livelli, da stagista a fondatore.</p>${cont?`<button class="big" type="button" data-act="resume">Continua: livello ${g.lv}, giorno ${g.day}</button>`:`<button class="big" type="button" data-act="intro" data-l="${u}">Gioca: livello ${u}, ${LV[u-1].t}</button>`}<div class="row"><button class="sm" type="button" data-act="levels">Carriera</button><button class="sm" type="button" data-act="board">Finali ${seenN()}/${ENDN}</button></div></div>`;
  },
  levels(){
   card.className="menu list";
@@ -587,6 +599,12 @@ const SCR={
  board(){
   card.className="menu list";
   card.innerHTML=`<div class="txt"><h2>Bacheca dei finali</h2><p class="rec">${seenN()} su ${ENDN} scoperti, ${PR.games} partite giocate</p>${LV.map((d,i)=>{const n=i+1;return `<h3>Livello ${n}: ${d.t}</h3><div class="chips">${ORD.map(k=>{const s=PR.seen[n+"-"+k];return `<span class="chip${s?" on":""}${k=="win"?" w":""}">${s?E[n][k][1]:"???"}</span>`}).join("")}</div>`}).join("")}<div class="row"><button class="sm" type="button" data-act="home">Indietro</button><button class="sm" type="button" data-act="reset">${S.confirm?"Sicuro? Tocca ancora":"Azzera progressi"}</button></div></div>`;
+ },
+ help(){
+  const ic=(v,id)=>`<svg viewBox="0 0 24 24"><defs><clipPath id="${id}">${IC.s}</clipPath></defs><g clip-path="url(#${id})"><rect width="24" height="24" fill="#dcdcea"/><rect width="24" height="24" y="${24-24*v/100}" fill="${v==50?"#2b3bff":"#ff6b4a"}"/></g></svg>`;
+  const g=G(),toPlay=S.back=="play"&&g&&!g.end;
+  card.className="menu list";
+  card.innerHTML=`<div class="txt"><h2>Come si gioca</h2><p>Ogni carta è una richiesta. Trascinala a destra o a sinistra, oppure tocca una delle due risposte.</p><div class="demo"><div class="bad">${ic(4,"h0")}Vuota:<br>game over</div><div class="ok">${ic(50,"h1")}A metà:<br>perfetto</div><div class="bad">${ic(100,"h2")}Piena:<br>game over</div></div><ul class="how"><li>Ogni scelta riempie o svuota le quattro icone in alto: <b>Cliente, Team, Capo e Sonno</b>.</li><li>Se un'icona si svuota <b>o si riempie</b> del tutto, la partita finisce. Troppo è un problema quanto troppo poco.</li><li>Mentre trascini, i <b>pallini gialli</b> sopra le icone indicano quali cambieranno. Pallino grande, effetto grande.</li><li>Un'icona <b>rossa</b> è in pericolo. Tocca un <b>jolly</b> per riportarla verso il centro: ne hai uno all'inizio e ne guadagni altri ogni 10 giorni.</li><li>Arriva all'ultimo giorno per passare al livello successivo.</li></ul><button class="big" type="button" data-act="${toPlay?"resume":"back"}">${toPlay?(g.day==1?"Ho capito, si parte":"Torna al gioco"):"Indietro"}</button></div>`;
  },
  intro(){
   const n=S.sel,d=LV[n-1];
@@ -638,7 +656,9 @@ const act=(a,d)=>{
  if(a=="share")return share();
  if(a=="start")return newRun(S.sel,d.p);
  if(a=="retry"){const g=G();return newRun(g.lv,g.path)}
- if(a=="intro"){S.sel=+d.l;S.scr="intro"}
+ if(a=="help"){if(S.scr!="help")S.back=S.scr;S.scr="help"}
+ else if(a=="back"){S.scr=S.back&&S.back!="help"?S.back:"home"}
+ else if(a=="intro"){S.sel=+d.l;S.scr="intro"}
  else if(a=="resume")S.scr="play";
  else if(a=="reset"){if(!S.confirm)S.confirm=true;else{PR=fresh();saveP();S.confirm=false;S.run=null;S.scr="home";toast("Progressi azzerati")}}
  else S.scr=a;
