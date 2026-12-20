@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Agency</title>
-<meta name="claude:search" content="Gioco di carte satirico sulle agenzie creative italiane, con una carriera in cinque livelli da stagista a fondatore. Si risponde sì o no alle richieste di clienti, colleghi, procurement e banca trascinando la carta, tenendo in equilibrio quattro barre. Ci sono jolly, due strade di carriera, eventi, una bacheca di 45 finali da collezionare e grafica pop con personaggi illustrati, nello stile dei giochi swipe a scelta binaria.">
+<meta name="claude:search" content="Gioco di carte satirico sulle agenzie creative italiane, con una carriera in cinque livelli da stagista a fondatore. Si risponde sì o no alle richieste di clienti, colleghi, procurement e banca trascinando la carta, tenendo in equilibrio quattro barre. Ci sono power-up, due strade di carriera, eventi, una bacheca di 45 finali da collezionare e grafica pop con personaggi illustrati, nello stile dei giochi swipe a scelta binaria.">
 <meta name="theme-color" content="#2b3bff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,7 +47,10 @@ h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(27px,8vw,38px);lin
 
 <style>
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:rgba(20,20,43,.3);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:9px 6px 7px}
-.st{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:800;line-height:1}
+.st{position:relative;display:flex;flex-flow:row wrap;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:800;line-height:1}
+.gauge{position:relative;flex:0 0 100%;height:5px;margin-top:4px;border-radius:9px;background:linear-gradient(90deg,var(--hot) 0 20%,rgba(255,255,255,.3) 20% 80%,var(--hot) 80%)}
+.gauge i{position:absolute;top:50%;left:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:left .45s cubic-bezier(.3,1.4,.5,1)}
+.st.danger .gauge i{background:var(--hot)}
 .st svg{flex:none;width:24px;height:24px;display:block;overflow:visible}
 .st .bgi{fill:rgba(255,255,255,.22)}
 .st .lvl{fill:#fff;transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1),fill .3s}
@@ -61,19 +64,23 @@ h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(27px,8vw,38px);lin
 @keyframes up{40%{transform:scale(1.3)}}
 @keyframes dn{30%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
 .jo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.jk,.je{min-height:34px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;font-weight:800;font-size:13px;padding:0 8px;white-space:nowrap;overflow:hidden}
+.jk,.je{min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:99px;font-weight:800;font-size:13px;padding:0 8px;white-space:nowrap;overflow:hidden}
+.jk span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.jk small{font-size:11px;font-weight:700;opacity:.7}
+.jk.need{animation:need 1s ease-in-out infinite;background:#fff}
+@keyframes need{50%{transform:scale(1.07);box-shadow:0 0 0 4px var(--hot)}}
 .jk{background:var(--acc);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
 .jk:active{transform:translate(2px,2px);box-shadow:none}
-.jk svg{flex:none;width:16px;height:16px;fill:var(--ink)}
+.jk svg{flex:none;width:18px;height:18px;fill:var(--ink)}
 .je{border:2px dashed rgba(255,255,255,.4);font-size:12px;font-weight:700;color:rgba(255,255,255,.6)}
 </style>
 <section class="stats" aria-label="Le tue barre">
- <div class="st" id="s-c"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-c"></clipPath></defs><g clip-path="url(#k-c)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Cliente</span></div>
- <div class="st" id="s-t"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-t"></clipPath></defs><g clip-path="url(#k-t)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Team</span></div>
- <div class="st" id="s-b"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-b"></clipPath></defs><g clip-path="url(#k-b)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Capo</span></div>
- <div class="st" id="s-s"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-s"></clipPath></defs><g clip-path="url(#k-s)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Sonno</span></div>
+ <div class="st" id="s-c"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-c"></clipPath></defs><g clip-path="url(#k-c)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Cliente</span><span class="gauge"><i></i></span></div>
+ <div class="st" id="s-t"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-t"></clipPath></defs><g clip-path="url(#k-t)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Team</span><span class="gauge"><i></i></span></div>
+ <div class="st" id="s-b"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-b"></clipPath></defs><g clip-path="url(#k-b)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Capo</span><span class="gauge"><i></i></span></div>
+ <div class="st" id="s-s"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-s"></clipPath></defs><g clip-path="url(#k-s)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Sonno</span><span class="gauge"><i></i></span></div>
 </section>
-<div class="jo" id="jo" aria-label="I tuoi jolly"></div>
+<div class="jo" id="jo" aria-label="I tuoi power-up"></div>
 
 <style>
 .slot{position:relative;flex:1 1 auto;display:flex;flex-direction:column;margin:2px 6px 6px 0}
@@ -140,13 +147,13 @@ h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(27px,8vw,38px);lin
 @media (max-height:700px){.stamp{font-size:16px;top:8px;right:8px;padding:4px 8px;border-width:3px}}
 @media (max-height:760px){.hint{display:none}}
 @media (max-width:370px){.st{font-size:12px;gap:4px}.st svg{width:21px;height:21px}}
-@media (max-height:700px){main{gap:8px}h1{font-size:clamp(24px,7vw,32px)}.lvb{margin-top:5px;min-height:28px;font-size:12px}.cal{width:58px;box-shadow:3px 3px 0 var(--ink)}.cal span{font-size:11px;padding:3px 0}.cal b{font-size:22px;padding:3px 0 0}.cal small{font-size:11px;padding-bottom:4px}.txt{padding:10px 16px 14px}.txt h2{font-size:23px;font-stretch:108%}.txt p{font-size:16px;margin-top:6px}.big{min-height:48px;font-size:16px;margin-top:10px}.sm{min-height:42px}.row{margin-top:10px}.ch button{min-height:52px;font-size:14px}.jk,.je{min-height:30px}.who b{font-size:18px}}
+@media (max-height:700px){main{gap:8px}h1{font-size:clamp(24px,7vw,32px)}.lvb{margin-top:5px;min-height:28px;font-size:12px}.cal{width:58px;box-shadow:3px 3px 0 var(--ink)}.cal span{font-size:11px;padding:3px 0}.cal b{font-size:22px;padding:3px 0 0}.cal small{font-size:11px;padding-bottom:4px}.txt{padding:10px 16px 14px}.txt h2{font-size:23px;font-stretch:108%}.txt p{font-size:16px;margin-top:6px}.big{min-height:48px;font-size:16px;margin-top:10px}.sm{min-height:42px}.row{margin-top:10px}.ch button{min-height:52px;font-size:14px}.jk,.je{min-height:34px}.who b{font-size:18px}}
 </style>
 <div class="ch" id="ch" hidden>
  <button id="L" type="button"></button>
  <button id="R" type="button"></button>
 </div>
-<p class="hint">Trascina la carta o usa le frecce. The Agency v1.1</p>
+<p class="hint">Trascina la carta o usa le frecce. The Agency v1.2</p>
 </main>
 <div id="toast" role="status"></div>
 
@@ -526,7 +533,7 @@ const newRun=(lv,path)=>{
  saveP();render();pop();
 };
 const next=g=>{if(!g.deck.length)g.deck=shuffle(pool(g));g.cur=g.deck.shift()};
-const give=(k,why)=>{const g=G();if(g.jo.length>=MAXJ){toast("Hai già 3 jolly in tasca");return}g.jo.push(k);toast((why||"Jolly ottenuto")+": "+jFull(k))};
+const give=(k,why)=>{const g=G();if(g.jo.length>=MAXJ){toast("Hai già 3 power-up");return}g.jo.push(k);toast((why||"Power-up ottenuto")+": "+jFull(k)+" \u2192 "+lbl(k))};
 const useJ=i=>{
  const g=G(),k=g&&g.jo[i];if(!k||g.end||busy)return;
  const v=g.b[k];g.b[k]=v>50?Math.max(50,v-20):Math.min(50,v+20);
@@ -548,9 +555,9 @@ const choose=side=>{
   saveP();return;
  }
  if(o.j)give(o.j);
- else if((g.day-1)%10==0)give(K[Math.floor(Math.random()*4)],`Giorno ${g.day-1} superato, jolly in regalo`);
+ else if((g.day-1)%10==0)give(K[Math.floor(Math.random()*4)],`Giorno ${g.day-1} superato, power-up in regalo`);
  const warn=K.find(k=>(g.b[k]<=20&&was[k]>20)||(g.b[k]>=80&&was[k]<80));
- if(warn){const lo=g.b[warn]<=20,has=g.jo.length;toast(`Attenzione: ${lbl(warn).toLowerCase()} quasi ${lo?"vuoto":"pieno"}${has?". Usa un jolly!":""}`)}
+ if(warn){const lo=g.b[warn]<=20,has=g.jo.length;toast(`Attenzione: ${lbl(warn).toLowerCase()} quasi ${lo?"vuoto":"pieno"}${has&&g.jo.includes(warn)?". Usa il power-up!":""}`)}
  next(g);
 };
 const go=side=>{
@@ -604,7 +611,7 @@ const SCR={
   const ic=(v,id)=>`<svg viewBox="0 0 24 24"><defs><clipPath id="${id}">${IC.s}</clipPath></defs><g clip-path="url(#${id})"><rect width="24" height="24" fill="#dcdcea"/><rect width="24" height="24" y="${24-24*v/100}" fill="${v==50?"#2b3bff":"#ff6b4a"}"/></g></svg>`;
   const g=G(),toPlay=S.back=="play"&&g&&!g.end;
   card.className="menu list";
-  card.innerHTML=`<div class="txt"><h2>Come si gioca</h2><p>Ogni carta è una richiesta. Trascinala a destra o a sinistra, oppure tocca una delle due risposte.</p><div class="demo"><div class="bad">${ic(4,"h0")}Vuota:<br>game over</div><div class="ok">${ic(50,"h1")}A metà:<br>perfetto</div><div class="bad">${ic(100,"h2")}Piena:<br>game over</div></div><ul class="how"><li>Ogni scelta riempie o svuota le quattro icone in alto: <b>Cliente, Team, Capo e Sonno</b>.</li><li>Se un'icona si svuota <b>o si riempie</b> del tutto, la partita finisce. Troppo è un problema quanto troppo poco.</li><li>Mentre trascini, i <b>pallini gialli</b> sopra le icone indicano quali cambieranno. Pallino grande, effetto grande.</li><li>Un'icona <b>rossa</b> è in pericolo. Tocca un <b>jolly</b> per riportarla verso il centro: ne hai uno all'inizio e ne guadagni altri ogni 10 giorni.</li><li>Arriva all'ultimo giorno per passare al livello successivo.</li></ul><button class="big" type="button" data-act="${toPlay?"resume":"back"}">${toPlay?(g.day==1?"Ho capito, si parte":"Torna al gioco"):"Indietro"}</button></div>`;
+  card.innerHTML=`<div class="txt"><h2>Come si gioca</h2><p>Ogni carta è una richiesta. Trascinala a destra o a sinistra, oppure tocca una delle due risposte.</p><div class="demo"><div class="bad">${ic(4,"h0")}Vuota:<br>game over</div><div class="ok">${ic(50,"h1")}A metà:<br>perfetto</div><div class="bad">${ic(100,"h2")}Piena:<br>game over</div></div><ul class="how"><li>Ogni scelta riempie o svuota le quattro icone in alto: <b>Cliente, Team, Capo e Sonno</b>. Il pallino sulla barretta sotto ciascuna mostra dove sei.</li><li>Resta nella <b>fascia centrale</b>. Le estremità rosse sono il game over: troppo è un problema quanto troppo poco.</li><li>Mentre trascini, i <b>pallini gialli</b> sopra le icone indicano quali cambieranno. Pallino grande, effetto grande.</li><li>I <b>power-up</b> gialli sotto le icone ti salvano: <b>Pranzo</b> sistema il Cliente, <b>Pizze</b> il Team, <b>Report</b> il Capo, <b>Weekend</b> il Sonno. Toccane uno e l'icona torna verso il centro. Quando lampeggia, è il momento giusto.</li><li>Ne hai uno all'inizio e ne guadagni altri ogni 10 giorni e con alcune scelte. Ne puoi tenere tre.</li><li>Arriva all'ultimo giorno per passare al livello successivo.</li></ul><button class="big" type="button" data-act="${toPlay?"resume":"back"}">${toPlay?(g.day==1?"Ho capito, si parte":"Torna al gioco"):"Indietro"}</button></div>`;
  },
  intro(){
   const n=S.sel,d=LV[n-1];
@@ -637,12 +644,13 @@ const render=()=>{
   $("k-"+k).innerHTML=icon(k);
   const el=$("s-"+k),v=bars[k];
   el.querySelector(".lvl").style.transform=`scaleY(${v/100})`;
+  el.querySelector(".gauge i").style.left=v+"%";
   el.classList.toggle("danger",!!play&&(v<=20||v>=80));
   el.querySelector(".lab").textContent=lbl(k);
  });
  const jo=$("jo");
  jo.style.display=play?"":"none";
- jo.innerHTML=[0,1,2].map(i=>{const k=g&&g.jo[i];return k?`<button type="button" class="jk" data-act="jolly" data-i="${i}" aria-label="Usa il jolly ${jFull(k)}"><svg viewBox="0 0 24 24">${icon(k)}</svg>${jShort(k)}</button>`:`<span class="je">Jolly</span>`}).join("");
+ jo.innerHTML=[0,1,2].map(i=>{const k=g&&g.jo[i];if(!k)return `<span class="je">Power-up</span>`;const need=play&&(g.b[k]<=20||g.b[k]>=80);return `<button type="button" class="jk${need?" need":""}" data-act="jolly" data-i="${i}" aria-label="Usa il power-up ${jFull(k)} per ${lbl(k)}"><svg viewBox="0 0 24 24">${icon(k)}</svg><span>${jShort(k)}<small>\u2192 ${lbl(k)}</small></span></button>`}).join("");
  ch.hidden=true;
  dots(0);
  (SCR[S.scr]||SCR.home)();
