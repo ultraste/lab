@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Agency</title>
+<meta name="claude:search" content="Gioco di carte satirico sulle agenzie creative italiane, con una carriera in cinque livelli da stagista a fondatore. Si risponde sì o no alle richieste di clienti, colleghi, procurement e banca trascinando la carta, tenendo in equilibrio quattro barre. Ci sono jolly, due strade di carriera, eventi, una bacheca di 45 finali da collezionare e grafica pop con personaggi illustrati, nello stile dei giochi swipe a scelta binaria.">
+<meta name="theme-color" content="#2b3bff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The Agency">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2b3bff,#111a8c);--card:light-dark(#fff,#f3f1fb);--ink:#14142b;--acc:#ffd23f;--hot:#ff6b4a;--sub:#5b5b78}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg) radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.4px) 0 0/22px 22px;color:#fff;font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;overflow-anchor:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:10px;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(27px,8vw,38px);line-height:1;letter-spacing:-.01em;text-shadow:3px 3px 0 var(--ink)}
+.lvb{display:inline-flex;align-items:center;gap:7px;margin-top:7px;background:var(--acc);color:var(--ink);font-weight:800;font-size:13px;padding:4px 11px;min-height:30px;border-radius:99px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.lvb svg{width:14px;height:14px;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.cal{flex:none;width:70px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);transform:rotate(4deg);text-align:center;overflow:hidden;line-height:1}
+.cal span{display:block;background:var(--hot);color:#fff;font-size:12px;font-weight:800;padding:4px 0;border-bottom:3px solid var(--ink)}
+.cal b{display:block;font-size:28px;font-weight:900;font-stretch:115%;padding:5px 0 1px}
+.cal small{display:block;font-size:12px;font-weight:700;padding-bottom:5px;color:var(--sub)}
+</style>
+<main>
+<header>
+ <div><h1>The Agency</h1><button class="lvb" id="lvb" type="button" data-act="home"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3h10M2 7h10M2 11h10"/></svg><span id="lvt">Menu</span></button></div>
+ <div class="cal" aria-label="Giorno"><span>Giorno</span><b id="day">–</b><small id="dlen">giorni</small></div>
+</header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:rgba(20,20,43,.3);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:5px 6px 7px}
+.st{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700}
+.st svg{width:36px;height:36px;display:block;overflow:visible}
+.st .bgi{fill:rgba(255,255,255,.22)}
+.st .lvl{fill:#fff;transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1),fill .3s}
+.st.danger .lvl{fill:var(--hot)}
+.st.danger svg{animation:pulse 1.1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.dot{height:10px;display:grid;place-items:center}
+.dot i{display:block;border-radius:50%;background:var(--acc);width:0;height:0;transition:.15s}
+.dot.sm i{width:6px;height:6px}.dot.big i{width:11px;height:11px}
+.st.up svg{animation:up .6s}.st.down svg{animation:dn .6s}
+@keyframes up{40%{transform:scale(1.3)}}
+@keyframes dn{30%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+.jo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jk,.je{min-height:34px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;font-weight:800;font-size:13px;padding:0 8px;white-space:nowrap;overflow:hidden}
+.jk{background:var(--acc);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+.jk:active{transform:translate(2px,2px);box-shadow:none}
+.jk svg{flex:none;width:16px;height:16px;fill:var(--ink)}
+.je{border:2px dashed rgba(255,255,255,.4);font-size:12px;font-weight:700;color:rgba(255,255,255,.6)}
+</style>
+<section class="stats" aria-label="Le tue barre">
+ <div class="st" id="s-c"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-c"></clipPath></defs><g clip-path="url(#k-c)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Cliente</span></div>
+ <div class="st" id="s-t"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-t"></clipPath></defs><g clip-path="url(#k-t)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Team</span></div>
+ <div class="st" id="s-b"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-b"></clipPath></defs><g clip-path="url(#k-b)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Capo</span></div>
+ <div class="st" id="s-s"><span class="dot"><i></i></span><svg viewBox="0 0 24 24"><defs><clipPath id="k-s"></clipPath></defs><g clip-path="url(#k-s)"><rect class="bgi" width="24" height="24"/><rect class="lvl" width="24" height="24"/></g></svg><span class="lab">Sonno</span></div>
+</section>
+<div class="jo" id="jo" aria-label="I tuoi jolly"></div>
+
+<style>
+.slot{position:relative;flex:1 0 auto;display:flex;flex-direction:column;margin:2px 6px 6px 0}
+.slot::before,.slot::after{content:"";position:absolute;inset:0;border-radius:24px;background:#fff;border:3px solid var(--ink)}
+.slot::before{transform:rotate(-4deg) translateY(4px);opacity:.35}
+.slot::after{transform:rotate(2.5deg) translateY(2px);opacity:.6}
+#card{position:relative;flex:1 0 auto;z-index:1;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .22s,opacity .22s;cursor:grab}
+#card.menu,#card.list{cursor:default;touch-action:pan-y}
+#card.ev{box-shadow:6px 6px 0 var(--hot)}
+#card.in{animation:pop .32s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.9) translateY(14px);opacity:.4}}
+.por{position:relative;flex:1 0 clamp(120px,24vh,240px);border-bottom:3px solid var(--ink);background-image:radial-gradient(rgba(20,20,43,.13) 1.6px,transparent 1.8px);background-size:14px 14px;overflow:hidden}
+.por>svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:calc(100% - 10px);max-height:250px;width:auto}
+.grp{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end}
+.grp svg{height:78%;max-height:200px;width:auto;margin:0 -16px}
+.grp svg:nth-child(2){height:92%;max-height:235px;position:relative;z-index:1}
+#pick{position:absolute;top:12px;left:12px;right:12px;z-index:3;text-align:center;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--acc);color:var(--ink);font-weight:800;font-size:17px;line-height:1.2;padding:9px 12px;border-radius:12px;opacity:0;pointer-events:none}
+#pick.l{background:var(--hot);color:#fff}
+.tag{position:absolute;bottom:10px;left:12px;z-index:2;background:var(--ink);color:var(--acc);font-weight:900;font-size:12px;padding:4px 10px;border-radius:99px}
+.txt{flex:none;padding:12px 18px 16px}
+.who{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.who b{font-weight:900;font-stretch:110%;font-size:19px}
+.who small{color:var(--sub);font-size:13px;font-weight:700}
+.txt p{margin:8px 0 0;font-size:clamp(16px,2.5vh,19px);line-height:1.38;font-weight:500}
+.txt h2{margin:0;font-weight:900;font-stretch:118%;font-size:clamp(23px,3.8vh,30px);line-height:1.05}
+.txt h3{margin:16px 0 7px;font-size:15px;font-weight:900}
+.rec{margin-top:6px;font-size:14px;color:var(--sub);font-weight:700}
+.big{margin-top:12px;width:100%;min-height:54px;border:3px solid var(--ink);border-radius:14px;background:var(--acc);color:var(--ink);font-weight:900;font-size:17px;line-height:1.15;padding:6px 10px;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.sm{min-height:46px;width:100%;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:14px;color:var(--ink);padding:4px 8px;transition:transform .08s,box-shadow .08s}
+.big:active,.sm:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.wide{margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.row .big{margin-top:0;font-size:15px}
+.stamp{position:absolute;top:16px;right:14px;z-index:2;transform:rotate(9deg);border:4px solid var(--hot);color:var(--hot);background:rgba(255,255,255,.9);font-weight:900;font-stretch:125%;font-size:22px;line-height:1;padding:6px 10px;border-radius:10px}
+.stamp.win{border-color:#2b3bff;color:#2b3bff}
+.lvrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:10px 12px;margin-top:10px;color:var(--ink)}
+.lvrow:disabled{opacity:.45;box-shadow:none;cursor:default}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:17px}
+.lvrow b{display:block;font-weight:900;font-size:17px}
+.lvrow small{display:block;color:var(--sub);font-weight:700;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;border:2px dashed #b9b9cc;color:#8b8ba3}
+.chip.on{border:2px solid var(--ink);background:#fff1b8;color:var(--ink)}
+.chip.on.w{background:#2b3bff;color:#fff}
+</style>
+<div class="slot"><div id="card" aria-live="polite"></div></div>
+
+<style>
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-right:4px}
+.ch[hidden]{display:none}
+.ch button{min-height:58px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:7px 12px;font-weight:800;font-size:15px;line-height:1.2;transition:transform .08s,box-shadow .08s,background .15s}
+.ch button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+#L{text-align:left}#R{text-align:right}
+@media (hover:hover){#L:hover{background:#ffd6cc}#R:hover{background:#fff1b8}}
+.ch i{font-style:normal;font-weight:900;font-size:18px}
+.hint{margin:0;text-align:center;font-size:13px;opacity:.75}
+#toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-16px);opacity:0;background:var(--ink);color:#fff;border:2px solid var(--acc);padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:opacity .25s,transform .25s;pointer-events:none;z-index:9;width:max-content;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-height:700px){.stamp{font-size:16px;top:8px;right:8px;padding:4px 8px;border-width:3px}}
+@media (max-height:760px){.hint{display:none}.st svg{width:30px;height:30px}.st{font-size:12px}}
+</style>
+<div class="ch" id="ch" hidden>
+ <button id="L" type="button"></button>
+ <button id="R" type="button"></button>
+</div>
+<p class="hint">Trascina la carta o usa le frecce. The Agency v1.0</p>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+// The Agency: contenuti di gioco (personaggi, livelli, carte, finali).
+// Ogni carta: lv (0 = tutti i livelli, numero o array), p (strada "cre"/"acc", opzionale),
+// after (carta di una catena, entra nel mazzo quando la flag è attiva), ev (evento),
+// w (personaggio), x (testo), l / r = [etichetta, effetti]. Effetti: c cliente, t team,
+// b capo (cassa al livello 5), s sonno, f flag da attivare, j jolly da regalare.
+window.TA={
+P:{
+ giulia:{n:"Giulia",r:"Account Manager",bg:"#ffd23f",skin:"#f3c9a8",hair:"#5a2e1a",h:"long",shirt:"#ff6b4a",acc:["headset"],m:"smile"},
+ marco:{n:"Marco",r:"Direttore Creativo",bg:"#ff9ec7",skin:"#e9b48f",hair:"#222",h:"short",beard:1,gl:1,shirt:"#14142b",m:"smirk"},
+ ferri:{n:"Dott. Ferri",r:"Marketing Manager, il cliente storico",bg:"#cfd6ff",skin:"#f0c6a0",hair:"#8d8d8d",h:"bald",gl:1,shirt:"#34449a",acc:["tie"],tie:"#ffd23f",m:"flat"},
+ rita:{n:"Rita",r:"Amministrazione",bg:"#ffe1a8",skin:"#d9a27e",hair:"#b23a2a",h:"bun",gl:1,shirt:"#6a4cff",acc:["pearls"],m:"flat"},
+ ai:{n:"Nova",r:"Assistente AI dell'agenzia",bg:"#14142b",bot:1},
+ sara:{n:"Sara",r:"Strategist",bg:"#a8f0ff",skin:"#8d5a3b",hair:"#1b1b1b",h:"curly",shirt:"#ffd23f",acc:["earrings"],m:"smile"},
+ franca:{n:"Franca",r:"CEO e fondatrice",bg:"#ff6b4a",skin:"#f2c4a2",hair:"#e9e9ee",brow:"#8d8d8d",h:"long",gl:1,shirt:"#14142b",acc:["lapels","earrings"],m:"smirk"},
+ bianchi:{n:"Dott. Bianchi",r:"Ufficio Acquisti del cliente",bg:"#d9d9de",skin:"#eab894",hair:"#3b3b3b",h:"short",gl:1,shirt:"#555b66",acc:["tie"],tie:"#14142b",m:"flat"},
+ kevin:{n:"Kevin",r:"Social Media Manager",bg:"#c6a8ff",skin:"#f4d0b0",hair:"#f2c84b",h:"curly",shirt:"#ff4fa3",acc:["headphones"],m:"open"},
+ mamma:{n:"Mamma",r:"Al telefono, di nuovo",bg:"#ffc2b0",skin:"#efc19c",hair:"#6b4a3a",h:"bun",shirt:"#2b3bff",acc:["pearls","phone"],m:"open"},
+ paolo:{n:"Paolo",r:"Art Director",bg:"#b8f2a0",skin:"#d79a73",hair:"#2a1a12",h:"short",beard:1,shirt:"#222",acc:["beanie"],m:"smile"},
+ tommaso:{n:"Tommaso",r:"Lo stagista (il tuo)",bg:"#9ef0d0",skin:"#f6d2b8",hair:"#8a5a2b",h:"curly",shirt:"#ff8a3d",m:"open"},
+ lucia:{n:"Lucia",r:"People & Culture",bg:"#ffd6e8",skin:"#f1c19e",hair:"#c2412d",h:"long",shirt:"#2fb5a3",acc:["earrings"],m:"smile"},
+ gianni:{n:"Gianni",r:"Regista",bg:"#ffcf8a",skin:"#c98d68",hair:"#3a2a20",h:"short",beard:1,shirt:"#2a2a2a",acc:["beanie"],hatc:"#14142b",m:"smirk"},
+ conti:{n:"Dott.ssa Conti",r:"Brand Manager, multinazionale",bg:"#b9e3ff",skin:"#e8b996",hair:"#1d1d1d",h:"long",gl:1,shirt:"#d6336c",acc:["lapels","earrings"],m:"smirk"},
+ head:{n:"Alessandro",r:"Headhunter",bg:"#e3d4ff",skin:"#f0c7a4",hair:"#3a2a1a",h:"short",shirt:"#2a2f45",acc:["tie"],tie:"#a06bff",m:"smile"},
+ beppe:{n:"Beppe",r:"Il tipografo di fiducia",bg:"#ffe9c7",skin:"#e2a983",hair:"#bdbdbd",h:"bald",beard:1,shirt:"#3b6fd8",m:"smile"},
+ ludo:{n:"Ludovica",r:"Agenzia rivale",bg:"#ffb3b3",skin:"#f5d0b5",hair:"#f0cf6b",h:"long",shirt:"#14142b",acc:["earrings"],m:"smirk"},
+ galli:{n:"Dott. Galli",r:"CFO",bg:"#e0e6ef",skin:"#ecc0a0",hair:"#a3a3a3",h:"short",gl:1,shirt:"#2b2b3a",acc:["tie"],tie:"#ff6b4a",m:"flat"},
+ becker:{n:"Mr. Becker",r:"Global Brand Director, Amsterdam",bg:"#ffd9a8",skin:"#f7d7c0",hair:"#e8c766",h:"short",shirt:"#14142b",acc:["turtle"],m:"smile"},
+ pozzi:{n:"Rag. Pozzi",r:"Il commercialista",bg:"#efe6d8",skin:"#e9b892",hair:"#6d6d6d",h:"bald",gl:1,shirt:"#6b4f3a",acc:["tie"],tie:"#2b3bff",m:"flat"},
+ neri:{n:"Dott.ssa Neri",r:"La banca",bg:"#dfe3ff",skin:"#f0c9ab",hair:"#9a9aa5",h:"bun",gl:1,shirt:"#1f2a5a",acc:["pearls"],m:"flat"},
+ davide:{n:"Davide",r:"Il tuo socio",bg:"#ffef9e",skin:"#d39a72",hair:"#1f1410",h:"curly",beard:1,shirt:"#2b3bff",m:"smirk"},
+ fondo:{n:"Mr. Hale",r:"Fondo di investimento",bg:"#cfd3da",skin:"#f2cdb2",hair:"#4a3a2a",h:"short",gl:1,shirt:"#10182f",acc:["tie"],tie:"#c9a227",m:"smirk"},
+ news:{n:"Ultim'ora",r:"Nel frattempo, in agenzia",bg:"#ffd23f",news:1}
+},
+
+LV:[
+ {t:"Stagista",days:30,hero:["giulia","franca","marco"],intro:"Hai 30 giorni per strappare un contratto. Tieni in equilibrio cliente, team, capo e sonno: mai troppo, mai troppo poco."},
+ {t:"Junior",days:30,hero:["tommaso","conti","lucia"],intro:"Ti hanno assunto! Ora hai uno stagista tutto tuo, una multinazionale come cliente e il doppio delle mail."},
+ {t:"Senior",days:35,hero:["head","ludo","beppe"],paths:{cre:"Senior Copywriter",acc:"Senior Account"},intro:"Sei Senior. Da qui le strade si dividono: scegli se crescere come creativo o come account."},
+ {t:"Direttore",days:35,hero:["galli","becker","lucia"],paths:{cre:"Direttore Creativo",acc:"Client Service Director"},intro:"Guidi un reparto intero. I problemi ora arrivano già grandi, spesso in inglese."},
+ {t:"Fondatore",days:40,hero:["pozzi","davide","neri"],cash:1,intro:"Hai fondato la tua agenzia. Al posto del capo adesso c'è la cassa: tienila in equilibrio anche lei."}
+],
+
+E:{
+ 1:{
+  c0:["ferri","Licenziato dal cliente","Il Dott. Ferri ha cambiato agenzia. Nella mail di addio c'è il tuo nome, in grassetto.","GAME OVER"],
+  c1:["ferri","Passato al lato oscuro","Il cliente ti adora al punto da assumerti. Ora sei tu a chiedere di ingrandire il logo. Ogni lunedì.","GAME OVER"],
+  t0:["paolo","Fuori dal gruppo","Il team ti ha tolto dal gruppo WhatsApp del pranzo. Senza sapere dove si mangia, uno stagista non sopravvive.","GAME OVER"],
+  t1:["paolo","L'anima della festa","Organizzi aperitivi, compleanni e il torneo di calcio balilla. Tutti ti adorano. Nessuno ricorda cosa fai, però.","GAME OVER"],
+  b0:["franca","Badge disattivato","Il capo non ricorda il tuo nome. Un lunedì mattina il badge non apre più la porta.","GAME OVER"],
+  b1:["franca","Indispensabile, quindi stagista","Il capo ti porta a ogni pitch. Sei così utile che non può rischiare di perderti: ti rinnova lo stage. Altri sei mesi.","RINNOVATO"],
+  s0:["mamma","Addormentato in call","Ti addormenti in call con il cliente, camera accesa. Il video fa il giro di tutte le agenzie di Milano.","GAME OVER"],
+  s1:["mamma","Troppo riposato","Dormi otto ore, pranzi seduto, esci alle 18. In agenzia pensano che tu sia un consulente esterno.","GAME OVER"],
+  win:["franca","Contratto!","Hai superato 30 giorni di stage. Ti offrono un contratto da Junior. A tempo determinato, ma è un inizio.","ASSUNTO"]
+ },
+ 2:{
+  c0:["conti","Cambio referente","La Dott.ssa Conti scrive alla CEO: «Vorremmo un altro referente». Ti spostano sul cliente dei detersivi. In copia, sempre.","GAME OVER"],
+  c1:["conti","Assunto in-house","La multinazionale ti porta dentro. Ora le campagne le approvi tu. Le rifiuti tutte, per vendetta.","GAME OVER"],
+  t0:["tommaso","Ammutinamento","Il tuo stagista ha chiesto di cambiare capo. Poi lo ha chiesto anche il resto del team.","GAME OVER"],
+  t1:["tommaso","Amico di tutti","Sei così amico del team che nessuno esegue più un tuo brief. Ti rispondono con i meme invece che con le slide.","GAME OVER"],
+  b0:["franca","Prova non superata","Franca ti chiama alle 18:58 di venerdì. Non è mai una buona notizia.","GAME OVER"],
+  b1:["franca","Il raccomandato","Sei il preferito del capo. Il team ti chiama «il raccomandato» e ti rinomina il file del pitch in «finale_def_DAVVERO».","GAME OVER"],
+  s0:["mamma","Capolinea","Ti addormenti in metro e arrivi al capolinea. Tre volte di fila. Il cliente ti aspetta ancora.","GAME OVER"],
+  s1:["lucia","Ritmi da ufficio","Esci alle 18 in punto, sempre. Lucia ti suggerisce con gentilezza un posto in banca.","GAME OVER"],
+  win:["franca","Promosso Senior","Hai superato l'anno da Junior. Ora sei Senior, e devi scegliere che strada prendere.","PROMOSSO"]
+ },
+ 3:{
+  c0:["conti","Gara di revisione","Il cliente indice una gara per sostituirvi. La vince l'agenzia dove lavora il tuo ex stagista.","GAME OVER"],
+  c1:["ferri","Ostaggio del cliente","Il Dott. Ferri non vuole nessun altro. Ti chiama in ferie, a Natale e anche al tuo matrimonio, durante il sì.","GAME OVER"],
+  t0:["tommaso","Tutti via","Metà del tuo team è passata all'agenzia rivale. L'altra metà ha aperto un podcast sull'agenzia.","GAME OVER"],
+  t1:["lucia","Rappresentante del team","Ti eleggono portavoce del team. Passi le giornate in riunione con le HR e nessuno ricorda il tuo ultimo lavoro.","GAME OVER"],
+  b0:["franca","Esuberi","Nella riorganizzazione il tuo nome finisce in un Excel. Nella colonna sbagliata.","GAME OVER"],
+  b1:["franca","Prigione dorata","Il capo ti stima così tanto da blindarti con un patto di non concorrenza di cinque anni. Non te ne andrai mai.","GAME OVER"],
+  s0:["mamma","Applausi","Ti addormenti durante la tua presentazione. Il cliente pensa sia una performance e applaude.","GAME OVER"],
+  s1:["head","La noia","Lavori così bene e così poco che ti annoi. L'headhunter ti porta in un'assicurazione, piano meno uno.","GAME OVER"],
+  win:["franca","Promosso Direttore","Hai superato gli anni da Senior. Ti affidano un reparto intero.","PROMOSSO"]
+ },
+ 4:{
+  c0:["becker","Il global ha deciso","Amsterdam accentra tutto su un network globale. Ti ringraziano in inglese, con moltissimo calore.","GAME OVER"],
+  c1:["conti","Un cliente solo","Lavori al 100% per un solo cliente. Quando cambia il CMO, cambia anche la tua vita. Il giorno dopo.","GAME OVER"],
+  t0:["lucia","Fuga dei talenti","Il tuo team si dimette in blocco con un post LinkedIn. Quattromila reazioni.","GAME OVER"],
+  t1:["paolo","Papà del reparto","Il team ti adora, ma il tuo reparto chiude l'anno in perdita. Ti spostano «su progetti speciali».","GAME OVER"],
+  b0:["galli","Margine negativo","Il CFO mostra un grafico rosso con il tuo nome. Riunione di dieci minuti. L'ultima.","GAME OVER"],
+  b1:["franca","Erede designato","Franca ti nomina suo successore. Ma lei non andrà in pensione. Mai.","GAME OVER"],
+  s0:["mamma","Fermo ai box","Il medico ti impone tre mesi di stop. Al rientro la tua scrivania è diventata un'area relax.","GAME OVER"],
+  s1:["head","Ritorno alla terra","Hai trovato un equilibrio così perfetto che lasci tutto e apri un agriturismo in Salento.","GAME OVER"],
+  win:["davide","Il grande salto","Davide, un vecchio amico, ti propone di fondare un'agenzia insieme. È il momento.","FONDATORE"]
+ },
+ 5:{
+  c0:["davide","Zero clienti","L'ultimo cliente se ne va. Rimane la terrazza nuova. Bellissima.","GAME OVER"],
+  c1:["ferri","Monocliente","Fatturi il 90% con un solo cliente. Di fatto sei il suo reparto marketing, con la partita IVA.","GAME OVER"],
+  t0:["davide","Rimasti in due","Il team se n'è andato. Restate tu e Davide, che nel frattempo ha aperto una startup.","GAME OVER"],
+  t1:["lucia","Paradiso aziendale","Settimana corta, smart working, tre benefit al mese. Il team è felicissimo. La banca molto meno.","GAME OVER"],
+  b0:["neri","Fallimento","La banca chiude il fido e l'agenzia chiude con lei. Il nome lo compra l'agenzia rivale.","GAME OVER"],
+  b1:["fondo","Venduti","Siete così redditizi che una holding vi compra. Ora hai di nuovo un capo. Ricominci da capo, ma ricco.","GAME OVER"],
+  s0:["mamma","Il fondatore stanco","Lavori 20 ore al giorno da tre anni. Ti addormenti a un pitch e lo vince il tuo socio da solo.","GAME OVER"],
+  s1:["davide","Fondatore fantasma","Passi in agenzia due volte al mese. Un giorno trovi qualcun altro nel tuo ufficio.","GAME OVER"],
+  win:["tommaso","Leggenda","Vent'anni dopo l'agenzia è ancora in piedi. Un nuovo stagista ti chiede: «Si può ingrandire il logo?». Il cerchio si chiude.","LEGGENDA"]
+ }
+},
+
+C:[
+// ===== Comuni (tutti i livelli) =====
+ {lv:0,w:"rita",x:"Non hai compilato il timesheet. Da tre settimane.",l:["Lo faccio venerdì",{b:-10,s:5}],r:["Ricostruisco tutto, mezz'ora per mezz'ora",{b:10,s:-15}]},
+ {lv:0,w:"rita",x:"Sabato c'è il team building: rafting sul Ticino. Partenza alle 7.",l:["Ho un impegno",{t:-15,s:10}],r:["Ci sarò, con il casco",{t:15,s:-10,b:5}]},
+ {lv:0,w:"rita",x:"Stasera c'è la cena di Natale. Ti siedi vicino al cliente?",l:["Mi siedo con il team",{t:15,c:-10}],r:["Accanto al cliente",{c:15,t:-10,s:-5}]},
+ {lv:0,w:"mamma",x:"Domenica vieni a pranzo? Ti faccio le lasagne.",l:["Devo lavorare, mamma",{s:-10,b:10}],r:["Arrivo!",{s:15,b:-5}]},
+ {lv:[1,2],w:"mamma",x:"Il figlio della Gianna fa il notaio. A te quando lo fanno il contratto?",l:["Mamma, il mondo è cambiato",{s:-10}],r:["Presto, te lo giuro",{s:-5,b:5}]},
+ {lv:0,w:"mamma",x:"Ti ho visto su LinkedIn. Cos'è un thought leader?",l:["Uno che scrive tanto",{s:5,t:-5}],r:["Te lo spiego domenica a pranzo",{s:10,b:-5}]},
+ {lv:0,w:"ai",x:"Lavori da 14 ore di fila. Vuoi che ti riassuma le 63 mail arrivate stanotte?",l:["Le leggo tutte io",{s:-10,b:5}],r:["Sì, ti prego",{s:10,c:-5}]},
+ {lv:0,w:"ai",x:"Ho generato il visual della campagna. Il testimonial ha sei dita, ma la luce è bellissima.",l:["Rifacciamo lo shooting",{c:5,b:-5,t:10}],r:["Nessuno guarda le mani",{c:-15,s:10}]},
+ {lv:0,w:"ai",x:"Ti ho preparato gli auguri di Natale per tutti i clienti. Ho messo 14 emoji.",l:["Li riscrivo io",{s:-10,c:5}],r:["Invia a tutti",{c:-10,s:5}]},
+ {lv:0,w:"paolo",x:"Hai mangiato tu il mio yogurt? C'era scritto PAOLO. In stampatello.",l:["Non so di cosa parli",{t:-10}],r:["Sì, scusa. Domani te ne porto due",{t:10,s:-5}]},
+ {lv:0,w:"paolo",x:"Il computer si è bloccato e non avevo salvato. Tre giorni di lavoro.",l:["Ricomincia da capo",{t:-10,b:5}],r:["Ti aiuto a rifarlo stanotte",{t:15,s:-15,j:"s"}]},
+ {lv:0,w:"kevin",x:"Un'altra agenzia ci ha copiato l'idea. È già online.",l:["Lascia perdere",{t:-10}],r:["Lo scrivo su LinkedIn",{t:10,b:-10,f:"post"}]},
+ {lv:0,after:"post",w:"franca",x:"Il tuo post contro l'altra agenzia ha 300 commenti. Il loro CEO mi ha appena chiamata.",l:["Lo cancello",{b:-5,t:-10}],r:["Rilancio con un secondo post",{t:10,b:-15,c:5}]},
+ {lv:0,w:"kevin",x:"Abbiamo perso 2.000 follower in una notte. Non so perché.",l:["Fa niente, passerà",{c:-10,t:5}],r:["Indaghiamo tutta la notte",{s:-15,c:10}]},
+ {lv:0,w:"ferri",x:"Bello, bello. Però il logo si può ingrandire un pochino?",l:["Il logo è già enorme",{c:-15,t:10}],r:["Lo raddoppio subito",{c:15,t:-10,b:-5}]},
+ {lv:0,w:"ferri",x:"Venerdì, ore 18. Vi giro un brief per lunedì. Niente di complicato.",l:["Lunedì è impossibile",{c:-15,s:10}],r:["Ci lavoriamo nel weekend",{c:15,s:-20,t:-10}]},
+ {lv:0,ev:1,w:"news",x:"Sciopero dei mezzi. Mezza agenzia è bloccata a casa e il cliente vuole la riunione in presenza.",l:["Riunione online",{c:-10,s:5}],r:["Ci vado a piedi",{c:10,s:-15}]},
+ {lv:0,ev:1,w:"news",x:"Influenza in ufficio: mezzo team è a letto. La consegna è domani.",l:["Rimandiamo la consegna",{c:-15,t:10}],r:["Copro io tutti i ruoli",{c:10,s:-20,b:5}]},
+ {lv:0,ev:1,w:"news",x:"Il server è andato giù. L'ultimo backup è di marzo.",l:["Rifacciamo tutto a memoria",{s:-15,t:-5,c:5}],r:["Chiamiamo l'informatico, costi quel che costi",{b:-10,t:10}]},
+ {lv:0,ev:1,w:"news",x:"Settimana del design: Milano impazzisce e tutti i clienti vogliono un evento.",l:["Restiamo in ufficio",{c:-10,s:10}],r:["Sette feste in cinque giorni",{c:10,t:10,s:-20}]},
+ {lv:0,ev:1,w:"news",x:"Arriva la mail: «Da lunedì si torna in ufficio cinque giorni su cinque».",l:["Protesto sulla chat aziendale",{b:-15,t:10}],r:["Mi compro una moka per la scrivania",{b:5,s:-10}]},
+ {lv:[2,3,4,5],w:"lucia",x:"Facciamo il questionario sul benessere aziendale. È anonimo. Quasi.",l:["Scrivo la verità",{t:10,b:-10}],r:["Tutto benissimo, 10 su 10",{b:5,t:-5}]},
+
+// ===== Livello 1: Stagista =====
+ {lv:1,w:"giulia",x:"Ciao! Sei il nuovo stagista? Mi rifai la presentazione per il cliente entro domattina alle 9? Sono solo 80 slide.",l:["Credo di avere la febbre",{b:-10,s:10}],r:["Notte in bianco, ci sono!",{b:10,s:-20,c:5,j:"s"}]},
+ {lv:1,w:"giulia",x:"Vai tu a prendere i caffè per la riunione? Sono 14, tutti diversi.",l:["Non sono il barista",{t:-10,b:-5}],r:["Mi segno tutto",{t:10,s:-5}]},
+ {lv:1,w:"marco",x:"Il cliente vuole una cosa virale. Tu che sei giovane, hai un'idea?",l:["Un gattino che balla",{c:10,b:-10}],r:["Un manifesto provocatorio",{b:15,c:-15}]},
+ {lv:1,w:"marco",x:"Domani in riunione con il cliente stai zitto e prendi appunti. D'accordo?",l:["Ma io avrei un'idea...",{b:-10,c:10}],r:["Muto come un pesce",{b:5,t:-5}]},
+ {lv:1,w:"ai",x:"Ciao! Posso scriverti io i 40 headline che ti ha chiesto Marco. Mi servono 4 secondi.",l:["No, li scrivo io",{s:-15,b:5,t:5}],r:["Vai, fai tu",{s:15,b:-5,f:"ai"}]},
+ {lv:1,after:"ai",w:"marco",x:"Questi headline sembrano tutti uguali. E tutti un po' strani. Chi li ha scritti?",l:["Io, giuro",{b:-15,t:-5}],r:["L'AI, ma li ho scelti io",{b:5,t:5}]},
+ {lv:1,w:"sara",x:"Domani presento la strategia e mi serve un insight. Tu ce l'hai un insight?",l:["Cos'è un insight?",{t:10,b:-10}],r:["Le persone vogliono sentirsi capite",{b:5,c:5,t:-5}]},
+ {lv:1,w:"franca",x:"Venerdì c'è una gara: sei agenzie, zero compenso, tre settimane di lavoro. Tu parteciperesti?",l:["Le gare gratis no",{b:-10,t:15}],r:["Assolutamente sì!",{b:10,t:-15,s:-10,f:"gara"}]},
+ {lv:1,after:"gara",w:"giulia",x:"Abbiamo perso la gara. Hanno detto che la nostra idea era troppo coraggiosa.",l:["Avevano ragione",{t:-10,b:-10}],r:["La proponiamo a un altro cliente",{b:10,t:5}]},
+ {lv:1,w:"bianchi",x:"Il vostro preventivo è interessante. Togliete il 30% e ne parliamo.",l:["La creatività non si sconta",{c:-10,b:5}],r:["Facciamo il 25?",{c:10,b:-10,t:-5}]},
+ {lv:1,w:"kevin",x:"Il post del cliente è virale. In negativo. 4.000 commenti in un'ora.",l:["Cancella tutto",{c:5,t:-5}],r:["Rispondiamo con ironia",{c:-10,b:10}]},
+ {lv:1,w:"paolo",x:"Mi tieni aperto il layout mentre scendo a fumare? Due orette.",l:["Anche no",{t:-10}],r:["Certo, vai tranquillo",{t:10,s:-5,b:-5}]},
+ {lv:1,w:"marco",x:"Stanotte si resta tutti fino alla consegna. Ordini tu le pizze?",l:["Io vado a casa",{t:-15,s:15}],r:["Pizze per dodici",{t:15,s:-15}]},
+ {lv:[1,2],w:"ferri",x:"Ci è piaciuta tantissimo la prima proposta. Possiamo vedere altre 15 direzioni?",l:["La prima è quella giusta",{c:-10,b:10}],r:["15 direzioni entro lunedì",{c:15,s:-15,t:-10}]},
+ {lv:1,w:"giulia",x:"Il cliente ha scritto alle 23:47. Rispondi tu?",l:["Domattina",{s:10,c:-10}],r:["Rispondo subito",{s:-10,c:10}]},
+ {lv:1,w:"franca",x:"Siamo un'agenzia AI enabled. Domani fai tu un corso sull'AI a tutto il team?",l:["Sono solo uno stagista",{b:-10}],r:["Alle 9 in sala riunioni",{b:15,t:-10,s:-10}]},
+ {lv:1,w:"ferri",x:"Possiamo fare la campagna con il budget dell'anno scorso? Che però era la metà.",l:["Con quel budget facciamo un volantino",{c:-15,t:5}],r:["Facciamo miracoli",{c:15,t:-10,s:-5}]},
+ {lv:1,w:"marco",x:"Mandiamo il progetto ai premi. È piccolo, ma il video caso deve sembrare enorme.",l:["Non è un po' esagerato?",{b:-15,c:5}],r:["Musica epica e numeri vaghi",{b:15,t:5,s:-10}]},
+ {lv:1,w:"sara",x:"Mi presenti tu la strategia al cliente? Io ho il dentista.",l:["Non sono pronto",{b:-10,t:-5}],r:["Ci penso io",{c:10,b:10,s:-15}]},
+ {lv:1,w:"kevin",x:"Il cliente vuole sbarcare su TikTok. Facciamo un balletto noi?",l:["Assolutamente no",{c:-10,t:5}],r:["Tu balli, io filmo",{c:10,t:10,b:-10,f:"dance"}]},
+ {lv:1,after:"dance",w:"franca",x:"Il tuo balletto ha fatto due milioni di views. Il cliente ne vuole uno a settimana.",l:["Mai più",{c:-15,s:5}],r:["Mi compro le scarpe nuove",{c:15,s:-10,b:5}]},
+ {lv:[1,2],w:"ferri",x:"Il nostro Amministratore Delegato non è convinto. A lui piace il blu.",l:["Il blu non c'entra con il brand",{c:-15,b:10}],r:["Tutto blu",{c:15,t:-10}]},
+ {lv:1,w:"franca",x:"Ti va di scrivere un post LinkedIn su quanto ti piace lavorare qui?",l:["Preferisco di no",{b:-15}],r:["Entusiasta e grato!",{b:10,t:-10}]},
+ {lv:1,w:"giulia",x:"Il cliente ha cancellato lo shooting. Il fotografo è già sul set.",l:["Lo paghiamo noi",{c:10,b:-15}],r:["Lo fatturiamo al cliente",{c:-15,b:10}]},
+ {lv:1,w:"marco",x:"Vuoi fare il copy? Scrivimi un claim. Hai trenta secondi.",l:["Non lavoro sotto pressione",{b:-10,s:5}],r:["\u201cFatto per restare\u201d",{b:10,c:5}]},
+ {lv:[1,2],w:"bianchi",x:"Per entrare nell'albo fornitori servono 47 documenti. Entro venerdì.",l:["Lo giro all'account",{t:-10}],r:["Li compilo io",{b:10,s:-15}]},
+ {lv:1,w:"sara",x:"Le slide del Chi siamo sono uguali da 10 anni. Sono 60. Le rifai?",l:["Vanno benissimo così",{b:-5,s:5}],r:["Le rifaccio tutte",{b:10,s:-15}]},
+ {lv:[1,2],w:"franca",x:"Abbiamo vinto una gara! Si festeggia in terrazza.",l:["Vado a dormire",{s:10,t:-10}],r:["Prosecco per tutti",{t:15,s:-10,b:5}]},
+ {lv:1,w:"marco",x:"Ultima revisione: il cliente vuole tornare alla prima versione. Quella di tre mesi fa.",l:["Ma l'abbiamo buttata!",{c:-10,t:10}],r:["La recupero dall'archivio",{c:15,s:-5}]},
+
+// ===== Livello 2: Junior =====
+ {lv:2,w:"tommaso",x:"Ciao capo! Cosa faccio oggi? E domani? E dopodomani?",l:["Studia le campagne vecchie",{t:-5,s:5}],r:["Ti preparo un piano di lavoro",{t:10,s:-10}]},
+ {lv:2,w:"tommaso",x:"Ho mandato la presentazione al cliente sbagliato. Quello concorrente.",l:["Ci prendiamo la colpa insieme",{t:15,b:-15}],r:["Lo dico: è stato lui",{t:-15,b:5}]},
+ {lv:2,w:"tommaso",x:"Posso usare l'AI per fare tutto il lavoro e andare a casa alle 15?",l:["No, prima impari a mano",{t:-10,b:5}],r:["Sì, ma insegnami come",{t:15,b:-5,f:"tomai"}]},
+ {lv:2,after:"tomai",w:"tommaso",x:"Ho automatizzato anche il tuo lavoro. Adesso cosa facciamo tutto il giorno?",l:["Non lo diciamo a nessuno",{s:15,t:5,b:-5}],r:["Lo presentiamo a Franca",{b:15,t:-10}]},
+ {lv:2,w:"tommaso",x:"Mi hanno offerto un lavoro da content creator. Guadagnerei il triplo.",l:["Vai, sei giovane",{t:5,b:-10}],r:["Resta, ti faccio crescere io",{t:10,s:-10}]},
+ {lv:2,w:"conti",x:"Siamo una multinazionale: il brief è di 3 pagine, le linee guida di 340.",l:["Leggo solo il brief",{c:-10,s:10}],r:["Leggo tutto nel weekend",{c:15,s:-20,j:"c"}]},
+ {lv:2,w:"conti",x:"Il nostro global ha detto no. Non sappiamo perché. Rifate tutto?",l:["Chiediamo il perché",{c:-10,b:5}],r:["Rifacciamo tutto",{c:10,t:-15,s:-5}]},
+ {lv:2,w:"conti",x:"La campagna ci serve in 9:16, 1:1, 4:5, 16:9 e anche per lo schermo dell'ascensore.",l:["L'ascensore no",{c:-10,t:5}],r:["Tutti i formati",{c:15,t:-10,s:-10}]},
+ {lv:2,w:"gianni",x:"Per il video mi servono un drone, un cavallo bianco e il tramonto. Budget?",l:["Usiamo immagini di repertorio",{c:-10,t:-5}],r:["Tramonto, cavallo e drone",{c:15,b:-15,f:"drone"}]},
+ {lv:2,after:"drone",w:"gianni",x:"Il drone è caduto nel lago. Con dentro tutto il girato.",l:["Diciamo al cliente che è arte",{c:-10,t:5}],r:["Rigiriamo domani all'alba",{c:10,b:-15,s:-10}]},
+ {lv:2,w:"gianni",x:"Siamo sul set da 14 ore. Il testimonial vuole rifare tutto da capo.",l:["Abbiamo finito",{c:-15,t:10}],r:["Si gira fino all'alba",{c:10,t:-10,s:-15}]},
+ {lv:2,w:"lucia",x:"Ti abbiamo inserito nel programma talenti. Vuol dire più lavoro, stesso stipendio.",l:["No, grazie",{b:-15,s:10}],r:["Onorato!",{b:15,s:-10}]},
+ {lv:2,w:"lucia",x:"Colloquio di valutazione. Come ti valuti da 1 a 10?",l:["Un 6 onesto",{b:-5,t:10}],r:["Un 9 con ambizione",{b:10,t:-5}]},
+ {lv:2,w:"marco",x:"Il cliente ha comprato l'idea. Quella che ti avevo detto di buttare. Da oggi è mia.",l:["Ma era mia!",{b:-15,t:10}],r:["Complimenti, capo",{b:15,t:-5}]},
+ {lv:2,w:"giulia",x:"Cambio agenzia! Ti lascio il Dott. Ferri e 400 mail non lette. Ciao!",l:["Le archivio tutte",{c:-15,s:10}],r:["Le leggo una per una",{c:10,s:-15}]},
+ {lv:2,w:"ferri",x:"Ti chiamo sabato mattina? Ho avuto delle idee sotto la doccia.",l:["Il sabato no",{c:-10,s:10}],r:["Alle 9 sono pronto",{c:15,s:-10}]},
+ {lv:2,w:"kevin",x:"Un influencer chiede 20.000 euro per una storia. Una sola.",l:["Prendiamo un micro-influencer",{c:-5,b:10}],r:["Paghiamo, è il trend",{c:10,b:-15}]},
+ {lv:2,w:"ai",x:"Ho fatto 200 varianti del banner. Quale vuoi?",l:["Le guardo tutte",{s:-15,c:5}],r:["La prima, e si va",{s:10,c:-10}]},
+ {lv:2,w:"sara",x:"Facciamo un workshop di co-creazione con il cliente. Post-it, otto ore.",l:["I post-it no, ti prego",{t:-5,c:-10}],r:["Porto 3.000 post-it",{c:15,s:-10}]},
+ {lv:2,w:"franca",x:"Vai tu a parlare di noi a un convegno? Sabato mattina.",l:["Sabato no",{b:-10,s:10}],r:["Preparo 40 slide",{b:15,s:-15}]},
+ {lv:2,w:"bianchi",x:"Pagamento a 120 giorni fine mese data fattura. È lo standard.",l:["Lo standard è 60",{c:-10,b:10}],r:["Va benissimo",{c:10,b:-10}]},
+ {lv:2,w:"paolo",x:"La licenza del font del cliente costa 3.000 euro. Uso un'alternativa gratis?",l:["Paghiamo la licenza",{b:-10,c:10}],r:["Nessuno se ne accorgerà",{b:5,c:-10}]},
+
+// ===== Livello 3: Senior (comuni alle due strade) =====
+ {lv:3,w:"head",x:"Un'agenzia rivale ti offre il 30% in più. Ci prendiamo un caffè?",l:["Sto bene dove sono",{t:5,s:-5}],r:["Un caffè non si nega a nessuno",{s:5,b:-5,f:"colloquio"}]},
+ {lv:3,after:"colloquio",w:"franca",x:"Ho saputo del tuo caffè con l'headhunter. Milano è piccola.",l:["Era solo un caffè",{b:-15,t:5}],r:["Mi serve un aumento",{b:5,s:5,t:-10}]},
+ {lv:3,w:"ludo",x:"Ciao! Siamo nella stessa gara. Ci scambiamo due informazioni?",l:["Neanche per sogno",{b:10,t:5,c:-5}],r:["Solo due chiacchiere",{b:-15,c:10}]},
+ {lv:3,w:"beppe",x:"Il file per la stampa è in RGB. Stampo così o mi mandi il CMYK?",l:["Stampa, si vede uguale",{c:-15,s:10}],r:["Rifaccio tutto in CMYK",{c:10,s:-10,t:-5}]},
+ {lv:3,w:"conti",x:"Il nuovo CMO vuole rivedere tutta la strategia. Da zero.",l:["Difendo la strategia",{c:-10,b:10}],r:["Si riparte da zero",{c:15,t:-15}]},
+ {lv:3,w:"lucia",x:"Devi fare da mentor a tre nuovi junior.",l:["Non ho tempo",{t:-15,s:5}],r:["Volentieri",{t:15,s:-10,j:"t"}]},
+ {lv:3,ev:1,w:"news",x:"Festival di Cannes: l'agenzia può mandare una sola persona.",l:["Lascio andare un junior",{t:15,b:-5}],r:["Vado io, con lo smoking",{b:10,t:-10,s:-5}]},
+ {lv:3,w:"tommaso",x:"Ho fatto una cosa con l'AI che sembra migliore della tua.",l:["Fammi vedere... no",{t:-10,b:5}],r:["Presentiamola insieme",{t:15,c:5,b:-5}]},
+ {lv:3,w:"franca",x:"Dobbiamo tagliare i costi. Chi è indispensabile nel tuo team?",l:["Tutti",{t:15,b:-15}],r:["Faccio una lista",{b:10,t:-20}]},
+ {lv:3,w:"beppe",x:"Ho stampato 10.000 brochure. Sulla copertina c'è un refuso nel nome del cliente.",l:["Ristampiamo tutto",{c:10,b:-15}],r:["Adesivo sopra, a mano",{c:-5,s:-15,t:-5}]},
+
+// ===== Livello 3: strada creativa =====
+ {lv:3,p:"cre",w:"marco",x:"Mi serve il manifesto del brand. Una pagina. Che faccia piangere.",l:["Una pagina? Bastano due parole",{b:-10,c:5}],r:["Piangeranno tutti",{b:15,s:-15}]},
+ {lv:3,p:"cre",w:"ferri",x:"Possiamo togliere la parte creativa e lasciare solo il prezzo?",l:["Allora non serviamo noi",{c:-15,b:10}],r:["Prezzo enorme, creatività piccola",{c:15,b:-10}]},
+ {lv:3,p:"cre",w:"paolo",x:"Il tuo testo è troppo lungo, non ci sta. Lo taglio io a caso?",l:["Taglio io, con dolore",{s:-10,t:5}],r:["Rimpicciolisci il font",{t:-10,c:-5}]},
+ {lv:3,p:"cre",w:"marco",x:"Iscriviamo il lavoro a un premio. Ma la versione che mandiamo il cliente non l'ha mai approvata.",l:["Mandiamo quella vera",{b:-15,c:10}],r:["La giuria non lo saprà",{b:15,c:-15,f:"cannes"}]},
+ {lv:3,p:"cre",after:"cannes",ev:1,w:"news",x:"La versione mai approvata ha vinto un premio. Il cliente l'ha scoperto da LinkedIn.",l:["Chiedo scusa al cliente",{c:5,b:-10}],r:["Festeggio sul palco",{b:15,c:-20}]},
+ {lv:3,p:"cre",w:"ai",x:"Ho scritto 1.000 claim in un minuto. Il 3% è bello.",l:["Ne scrivo io 10 belli",{s:-15,b:10}],r:["Prendo il 3%",{s:10,b:-5}]},
+ {lv:3,p:"cre",w:"kevin",x:"Il cliente vuole una campagna costruita su un meme. Uno di tre anni fa.",l:["Rifiuto con dignità",{c:-10,t:5}],r:["Lo facciamo sembrare vintage",{c:10,t:-5}]},
+ {lv:3,p:"cre",w:"gianni",x:"Il tuo script dura 90 secondi. Lo spot ne ha 15.",l:["Taglio io",{s:-10,c:5}],r:["Parlate più veloce",{c:-10,t:-5,b:5}]},
+
+// ===== Livello 3: strada account =====
+ {lv:3,p:"acc",w:"conti",x:"Mi servono i numeri della campagna entro un'ora. Tutti.",l:["Domattina, completi",{c:-10,s:5}],r:["Un'ora, un po' arrotondati",{c:10,b:-10}]},
+ {lv:3,p:"acc",w:"bianchi",x:"Facciamo un'asta al ribasso online tra cinque agenzie. Si parte alle 10.",l:["Non partecipiamo",{c:-10,b:-5,t:10}],r:["Clicco fino a mezzanotte",{c:10,b:-10,s:-10}]},
+ {lv:3,p:"acc",w:"marco",x:"Il cliente ha detto no? Vai e convincilo. Non tornare senza un sì.",l:["Gli porto un'alternativa",{c:10,b:-10}],r:["Difendo l'idea a ogni costo",{b:15,c:-15}]},
+ {lv:3,p:"acc",w:"ferri",x:"Vi paghiamo quando ci pagano i distributori. Diciamo marzo.",l:["Sollecito ogni giorno",{c:-15,b:10}],r:["Aspettiamo, siamo partner",{c:10,b:-15}]},
+ {lv:3,p:"acc",w:"tommaso",x:"Il cliente mi ha urlato contro in call. Mi licenzio?",l:["Il mestiere è questo",{t:-10,c:5}],r:["Chiamo il cliente e ti difendo",{t:15,c:-10}]},
+ {lv:3,p:"acc",w:"conti",x:"Facciamo il kick-off a Ginevra domani alle 8. Vieni?",l:["Mi collego online",{c:-10,s:10}],r:["Volo delle 6:10",{c:15,s:-15}]},
+ {lv:3,p:"acc",w:"conti",x:"Ci serve una persona di agenzia nel nostro ufficio tre giorni a settimana.",l:["Il team lavora da noi",{c:-10,t:10}],r:["Ci vado io",{c:15,t:-5,s:-10,f:"desk"}]},
+ {lv:3,p:"acc",after:"desk",w:"lucia",x:"Passi così tanto tempo dal cliente che il team pensa tu sia passato a loro.",l:["Torno in agenzia",{t:10,c:-10}],r:["Porto il team a pranzo da loro",{t:5,c:5,s:-10}]},
+
+// ===== Livello 4: Direttore (comuni) =====
+ {lv:4,w:"galli",x:"Il margine del tuo reparto è al 4%. Spiegami.",l:["La qualità costa",{b:-15,t:10}],r:["Taglio le ore extra",{b:10,t:-15}]},
+ {lv:4,w:"becker",x:"Hi! Adattate per l'Italia la campagna globale. Non toccate nulla, ma rendetela italiana.",l:["Impossibile, la ricreiamo",{c:-10,b:10}],r:["Cambio solo la pizza sullo sfondo",{c:10,t:-5,f:"global"}]},
+ {lv:4,after:"global",w:"becker",x:"Great job! Adesso la vogliamo in 14 paesi. Entro venerdì.",l:["14 paesi? Servono 14 agenzie",{c:-15,t:10}],r:["Assumo traduttori a ore",{c:15,s:-15,b:-5}]},
+ {lv:4,w:"lucia",x:"Una persona del tuo team è al limite. Dobbiamo parlarne.",l:["Dopo la consegna",{t:-20,c:10}],r:["Subito, e la sollevo dal progetto",{t:15,c:-10,j:"t"}]},
+ {lv:4,w:"franca",x:"Ti voglio nel board. Più responsabilità, stesse ore. Anzi, di più.",l:["Ci devo pensare",{b:-10,s:5}],r:["Accetto",{b:15,s:-15}]},
+ {lv:4,ev:1,w:"news",x:"Gara da 2 milioni. Dieci agenzie. Consegna fra nove giorni.",l:["Passiamo",{b:-10,t:15}],r:["Tutti dentro, weekend compresi",{b:15,t:-15,s:-10,f:"gara2"}]},
+ {lv:4,after:"gara2",w:"franca",x:"Siamo in finale! Ma chiedono un'altra fase. Sempre gratis.",l:["Ci ritiriamo",{b:-15,t:10}],r:["Fino alla fine",{b:10,c:10,s:-15}]},
+ {lv:4,w:"head",x:"Ti vogliono a New York come direttore globale. Rispondi entro stasera.",l:["Milano è casa",{b:10,t:5,s:-5}],r:["Chiedo tempo",{b:-10,s:-5,c:5}]},
+ {lv:4,w:"tommaso",x:"Ho fatto un podcast sull'agenzia. Ho detto cose... vere.",l:["Fallo cancellare",{t:-15,b:10}],r:["Vengo ospite alla prossima puntata",{t:15,b:-10}]},
+ {lv:4,w:"ai",x:"Il cliente mi chiede le campagne direttamente, senza passare da voi. Che faccio?",l:["Blocca tutto",{c:-10,b:10}],r:["Integriamo l'AI nel processo",{c:10,t:-10}]},
+ {lv:4,w:"ludo",x:"Ci siamo trovati in shortlist insieme. Facciamo un'offerta congiunta?",l:["Corro da solo",{b:10,c:-10}],r:["Alleanza",{c:10,b:-10,t:5}]},
+
+// ===== Livello 4: strada creativa =====
+ {lv:4,p:"cre",w:"paolo",x:"Il team creativo vuole lavorare solo su progetti belli.",l:["Si lavora su tutto",{t:-15,b:10}],r:["Progetti belli, fatturato brutto",{t:15,b:-15}]},
+ {lv:4,p:"cre",w:"conti",x:"Il nostro CEO vuole recitare nello spot.",l:["Usiamo un attore",{c:-15,t:5}],r:["Ciak, si gira",{c:15,t:-10}]},
+ {lv:4,p:"cre",w:"gianni",x:"Il regista famoso vuole il final cut. E 50.000 euro.",l:["Giriamo con un giovane",{c:-10,b:10}],r:["Final cut a lui",{c:10,b:-15}]},
+ {lv:4,p:"cre",ev:1,w:"news",x:"Ti chiamano in giuria a un festival. In gara c'è il lavoro di un tuo amico.",l:["Mi astengo",{b:-5,t:5}],r:["Voto in coscienza: bronzo",{b:10,t:-5}]},
+ {lv:4,p:"cre",w:"paolo",x:"Siamo alla versione 47 del logo. Il cliente dice che la 3 era meglio.",l:["Si torna alla 3",{c:10,t:-10}],r:["Facciamo la 48, per sicurezza",{c:-10,s:-10,b:5}]},
+ {lv:4,p:"cre",w:"becker",x:"In Amsterdam non facciamo straordinari. Perché in Italia lavorate sempre di notte?",l:["Si chiama passione",{t:-10,c:5}],r:["Da domani si esce alle 18",{t:15,c:-10}]},
+
+// ===== Livello 4: strada account =====
+ {lv:4,p:"acc",w:"galli",x:"Il cliente non paga da 180 giorni. Gli blocchiamo il lavoro?",l:["Blocchiamo",{c:-15,b:10}],r:["Lavoriamo sulla fiducia",{c:10,b:-15}]},
+ {lv:4,p:"acc",w:"conti",x:"Vogliamo un team dedicato in casa nostra. Tre persone, tutti i giorni.",l:["Il team resta in agenzia",{c:-10,t:10}],r:["Li mandiamo da voi",{c:15,t:-15}]},
+ {lv:4,p:"acc",w:"bianchi",x:"Nuovo contratto quadro: penale per ogni giorno di ritardo.",l:["Niente penali",{c:-10,b:5}],r:["Firmiamo",{c:10,b:-10,s:-5}]},
+ {lv:4,p:"acc",w:"becker",x:"Stiamo rivedendo tutte le agenzie. Global pitch. Vi interessa?",l:["Siamo locali e fieri",{c:-10,t:10}],r:["Ci giochiamo tutto",{c:15,s:-15,b:5}]},
+ {lv:4,p:"acc",w:"ferri",x:"Mi hanno promosso! Il mio sostituto, però, vuole cambiare agenzia.",l:["Pranzo con il sostituto",{c:10,s:-5}],r:["Mi affido a Ferri",{c:-15,b:5}]},
+ {lv:4,p:"acc",w:"lucia",x:"Due account del tuo team non si parlano da tre settimane.",l:["Si arrangino",{t:-15,s:5}],r:["Cena a tre, stasera",{t:15,s:-10}]},
+
+// ===== Livello 5: Fondatore (b = cassa) =====
+ {lv:5,w:"pozzi",x:"Le tasse scadono lunedì. Sul conto ci sono 3.000 euro.",l:["Rateizziamo",{b:10,s:-10}],r:["Paghiamo subito",{b:-15,s:10}]},
+ {lv:5,w:"pozzi",x:"Il bilancio è in rosso. Tagliamo la festa di Natale?",l:["La festa non si tocca",{t:15,b:-15}],r:["Panettone in ufficio",{t:-10,b:10}]},
+ {lv:5,w:"neri",x:"Per il fido ci serve una garanzia personale. La casa, per esempio.",l:["Niente fido",{b:-15,s:10}],r:["Firmo",{b:15,s:-15,f:"fido"}]},
+ {lv:5,after:"fido",w:"neri",x:"Il fido è al limite. E il cliente principale paga a 180 giorni.",l:["Taglio le spese",{b:10,t:-15}],r:["Chiamo il cliente",{b:10,c:-15}]},
+ {lv:5,w:"davide",x:"Socio, prendiamo un ufficio più grande? Con la terrazza.",l:["Restiamo qui",{t:-10,b:10}],r:["Terrazza!",{t:15,b:-15}]},
+ {lv:5,w:"davide",x:"Ho promesso al cliente una cosa impossibile. Per venerdì.",l:["Gli dico la verità",{c:-15,t:5}],r:["La facciamo",{c:15,t:-15,s:-5}]},
+ {lv:5,w:"davide",x:"Ho comprato un dominio: theagency.ai. Facciamo anche una startup?",l:["Concentriamoci sull'agenzia",{c:5,t:-5}],r:["Pivot!",{b:-15,s:-10,t:10}]},
+ {lv:5,w:"fondo",x:"Vi compriamo il 51%. Tanti soldi, pochi pensieri. Più o meno.",l:["L'agenzia è nostra",{b:-10,t:10}],r:["Si firma",{b:20,t:-15,f:"fondo"}]},
+ {lv:5,after:"fondo",w:"fondo",x:"Da oggi ogni progetto passa da un Excel di 40 colonne. Anche le idee.",l:["Le idee non stanno in Excel",{b:-15,t:15}],r:["Aggiungo la colonna 41",{b:10,t:-15}]},
+ {lv:5,w:"ludo",x:"Fondiamo le nostre agenzie? Insieme saremmo enormi.",l:["Preferisco restare indipendente",{t:10,c:-5}],r:["Parliamone a cena",{c:10,t:-10,b:5}]},
+ {lv:5,w:"tommaso",x:"Mi metto in proprio. Porto con me due clienti. I tuoi.",l:["Ti faccio causa",{b:-10,c:5,s:-10}],r:["In bocca al lupo, davvero",{c:-15,t:10}]},
+ {lv:5,w:"lucia",x:"Il team chiede la settimana corta.",l:["Non possiamo permettercela",{t:-15,b:10}],r:["Proviamo per tre mesi",{t:15,b:-10,c:-5}]},
+ {lv:5,w:"ferri",x:"Ti ho seguito nella nuova agenzia. Però vorrei i prezzi di quando eri stagista.",l:["I prezzi sono cambiati",{c:-10,b:10}],r:["Per lei, prezzo amico",{c:15,b:-15}]},
+ {lv:5,ev:1,w:"news",x:"Esce la classifica delle agenzie più creative d'Italia. Voi non ci siete.",l:["Ce ne freghiamo",{t:10,c:-5}],r:["Investiamo in premi l'anno prossimo",{b:-10,c:10}]},
+ {lv:5,w:"ai",x:"Posso fare il lavoro di tre persone. Vuoi riorganizzare il team?",l:["Le persone restano",{t:15,b:-15}],r:["Riorganizziamo",{b:15,t:-20}]},
+ {lv:5,w:"conti",x:"Gara a 15 agenzie, compenso zero. Le idee restano nostre anche se perdete.",l:["No, grazie",{c:-10,t:10}],r:["Partecipiamo",{c:10,t:-10,b:-10}]},
+ {lv:5,w:"mamma",x:"Adesso che hai un'agenzia tua, fai il sito alla pizzeria di tuo cugino?",l:["Abbiamo un listino",{s:-10,t:5}],r:["Gratis, per la famiglia",{s:10,b:-10}]},
+ {lv:5,w:"head",x:"Una holding americana vuole comprare tutta l'agenzia.",l:["Non è in vendita",{t:10,b:-10}],r:["Parliamo di numeri",{b:15,t:-15}]},
+ {lv:5,w:"becker",x:"Vi vogliamo bene, ma il global ha scelto un network. Vi lasciamo l'Italia, a metà fee.",l:["Allora niente",{c:-15,b:-5,t:5}],r:["Metà fee, doppio lavoro",{c:10,b:-10,t:-10}]},
+ {lv:5,w:"gianni",x:"Apriamo una produzione video interna?",l:["Continuiamo con i fornitori",{b:10,t:-5}],r:["Studio di posa in cantina",{b:-15,t:10,c:5,j:"c"}]},
+ {lv:5,ev:1,w:"news",x:"Un nuovo cliente vuole pagare in criptovalute.",l:["Solo euro",{c:-10,b:5}],r:["Accettiamo e speriamo",{c:10,b:-10,s:-5}]},
+ {lv:5,w:"kevin",x:"Portiamo l'agenzia su TikTok? Facciamo vedere il dietro le quinte.",l:["Il dietro le quinte resta dietro",{c:-5,t:-5}],r:["Diventiamo virali",{c:10,t:10,s:-10}]},
+ {lv:5,w:"rita",x:"Sei il capo: il timesheet adesso lo devi controllare tu. A tutti.",l:["Mi fido del team",{t:10,b:-10}],r:["Controllo riga per riga",{b:10,t:-10,s:-10}]}
+]
+};
+
+</script>
+<script>
+{
+const {P,LV,E,C}=window.TA;
+const K=["c","t","b","s"],INK="#14142b",MAXJ=3;
+const ORD=["win","c0","c1","t0","t1","b0","b1","s0","s1"];
+const IC={
+ c:`<path fill-rule="evenodd" d="M9 3.5h6A2 2 0 0 1 17 5.5V7h3a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V5.5A2 2 0 0 1 9 3.5zM9 7h6V5.5H9z"/>`,
+ t:`<circle cx="8.5" cy="7.5" r="3.6"/><circle cx="16.8" cy="8.5" r="3"/><path d="M1.5 20.5c0-4.6 3.1-7.2 7-7.2s7 2.6 7 7.2z"/><path d="M15.6 13.3c3.9-.5 7 1.9 7 7.2h-5.4c0-2.8-.6-5.3-1.6-7.2z"/>`,
+ b:`<path d="M2 18L3.4 6.5l5 5L12 3.5l3.6 8 5-5L22 18z"/><rect x="2.5" y="19.3" width="19" height="2.2" rx="1"/>`,
+ coin:`<ellipse cx="12" cy="5.5" rx="8.5" ry="3.3"/><path d="M3.5 8.8c0 1.8 3.8 3.3 8.5 3.3s8.5-1.5 8.5-3.3v3c0 1.8-3.8 3.3-8.5 3.3s-8.5-1.5-8.5-3.3z"/><path d="M3.5 14.6c0 1.8 3.8 3.3 8.5 3.3s8.5-1.5 8.5-3.3v3c0 1.8-3.8 3.3-8.5 3.3s-8.5-1.5-8.5-3.3z"/>`,
+ s:`<path d="M21 14.6A9.3 9.3 0 1 1 9.4 3a7.3 7.3 0 0 0 11.6 11.6z"/>`
+};
+const BL={c:"Cliente",t:"Team",b:"Capo",s:"Sonno"};
+const JS={c:"Pranzo",t:"Pizze",b:"Report",s:"Weekend"};
+const JN={c:"Pranzo con il cliente",t:"Giro di pizze",b:"Report impeccabile",s:"Weekend offline"};
+const LVBG=["#ffd23f","#9ef0d0","#e3d4ff","#ffd9a8","#ffef9e"];
+const ENDN=LV.length*ORD.length;
+const $=id=>document.getElementById(id);
+const card=$("card"),Lb=$("L"),Rb=$("R"),ch=$("ch");
+
+// ---------- progressi (questo browser) ----------
+const PK="the-agency-v1";
+const fresh=()=>({unl:1,best:{},seen:{},games:0});
+let PR=fresh();
+try{const x=JSON.parse(localStorage.getItem(PK));if(x&&x.unl)PR=Object.assign(fresh(),x)}catch(e){}
+const saveP=()=>{try{localStorage.setItem(PK,JSON.stringify(PR))}catch(e){}};
+const seenN=()=>Object.keys(PR.seen).length;
+
+// ---------- utilità ----------
+let S,busy=false,drag=null,tT;
+const G=()=>S.run;
+const cash=()=>!!(G()&&LV[G().lv-1].cash);
+const lbl=k=>k=="b"&&cash()?"Cassa":BL[k];
+const jShort=k=>k=="b"&&cash()?"Incasso":JS[k];
+const jFull=k=>k=="b"&&cash()?"Fattura incassata":JN[k];
+const icon=k=>k=="b"&&cash()?IC.coin:IC[k];
+const ttl=(l,p)=>{const d=LV[l-1];return d.paths&&p?d.paths[p]:d.t};
+const lvOK=(c,l)=>c.lv===0||c.lv===l||(Array.isArray(c.lv)&&c.lv.includes(l));
+const fits=(c,g)=>lvOK(c,g.lv)&&(!c.p||c.p==g.path);
+const pool=g=>C.map((c,i)=>i).filter(i=>!C[i].after&&fits(C[i],g));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2400)};
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+const pop=()=>{card.classList.remove("in");void card.offsetWidth;card.classList.add("in")};
+const flash=(k,up)=>{const el=$("s-"+k);el.classList.remove("up","down");void el.offsetWidth;el.classList.add(up?"up":"down")};
+
+// ---------- personaggi ----------
+const BOT=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 101Q18 74 50 72Q82 74 84 101Z" fill="#2b3bff" stroke="#5df2ff" stroke-width="2"/><path d="M38 80h24v6H38z" fill="#5df2ff" opacity=".6"/><line x1="50" y1="9" x2="50" y2="22" stroke="#5df2ff" stroke-width="3"/><circle cx="50" cy="8" r="4.5" fill="#ff6b4a"/><rect x="15" y="37" width="7" height="16" rx="3.5" fill="#5df2ff"/><rect x="78" y="37" width="7" height="16" rx="3.5" fill="#5df2ff"/><rect x="21" y="21" width="58" height="47" rx="15" fill="#5df2ff"/><rect x="27" y="27" width="46" height="35" rx="10" fill="${INK}"/><rect x="37" y="36" width="7" height="12" rx="3.5" fill="#5df2ff"/><rect x="56" y="36" width="7" height="12" rx="3.5" fill="#5df2ff"/><path d="M42 53Q50 58.5 58 53" stroke="#5df2ff" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>`;
+const NEWS=`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-7 50 60)"><rect x="17" y="20" width="66" height="78" rx="5" fill="#fff" stroke="${INK}" stroke-width="3"/><rect x="24" y="28" width="52" height="13" fill="${INK}"/><text x="50" y="37.8" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="8.5" fill="#ffd23f">ULTIM'ORA</text><rect x="24" y="47" width="24" height="21" fill="#ff6b4a" stroke="${INK}" stroke-width="2"/><path d="M53 49h23M53 55h23M53 61h17M24 75h52M24 81h52M24 87h36" stroke="${INK}" stroke-width="2.6"/></g></svg>`;
+const face=p=>{
+ if(p.bot)return BOT;
+ if(p.news)return NEWS;
+ const H=p.hair,Sk=p.skin,a=p.acc||[],has=x=>a.includes(x);
+ const back=p.h=="long"?`<path d="M26 44Q24 12 50 12Q76 12 74 44L78 86H22Z" fill="${H}" stroke="${INK}" stroke-width="2"/>`:"";
+ const top={
+  short:`<path d="M30 45Q28 17 50 17Q72 17 70 45Q66 29 50 28Q35 29 30 45Z" fill="${H}"/>`,
+  long:`<path d="M30 46Q28 17 50 17Q72 17 70 46Q63 27 45 30Q35 33 30 46Z" fill="${H}"/>`,
+  bun:`<circle cx="50" cy="15" r="9" fill="${H}" stroke="${INK}" stroke-width="2"/><path d="M30 43Q30 20 50 20Q70 20 70 43Q64 30 50 30Q36 30 30 43Z" fill="${H}"/>`,
+  bald:`<path d="M31.5 48Q29.5 37 33.5 33L35 49Z M68.5 48Q70.5 37 66.5 33L65 49Z" fill="${H}"/>`,
+  curly:[[34,31],[42,24],[50,21],[58,24],[66,31],[31,40],[69,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="${H}"/>`).join("")
+ }[p.h];
+ const mouth={
+  smile:`<path d="M44 57Q50 62.5 56 57" stroke="${INK}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,
+  open:`<path d="M44.5 56.5Q50 65 55.5 56.5Z" fill="${INK}"/><path d="M47 60.5Q50 62.5 53 60.5" stroke="#ff7a7a" stroke-width="1.8" fill="none"/>`,
+  flat:`<path d="M45.5 58H54.5" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/>`,
+  smirk:`<path d="M44.5 58.5Q50 60.5 56 55.5" stroke="${INK}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`
+ }[p.m||"smile"];
+ const pearls=[[38,72.5],[42,75.5],[46,77.2],[50,77.8],[54,77.2],[58,75.5],[62,72.5]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.1" fill="#fff" stroke="${INK}" stroke-width=".7"/>`).join("");
+ const hc=p.hatc||"#ff6b4a";
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}
+<path d="M15 101Q17 72 50 70Q83 72 85 101Z" fill="${p.shirt}" stroke="${INK}" stroke-width="2"/>
+${has("tie")?`<path d="M40.5 71L50 86L59.5 71Z" fill="#fff"/><path d="M47.8 75h4.4l1.7 4L50 97l-3.9-18z" fill="${p.tie}" stroke="${INK}" stroke-width="1"/>`:""}
+${has("lapels")?`<path d="M36.5 73L50 95L45 73Z M63.5 73L50 95L55 73Z" fill="rgba(255,255,255,.22)"/>`:""}
+<path d="M43 59h14v13q-7 4.5-14 0z" fill="${Sk}"/><path d="M43 61q7 5.5 14 0v-2H43z" fill="rgba(0,0,0,.16)"/>
+${has("turtle")?`<path d="M41.5 64h17v9q-8.5 4-17 0z" fill="${p.shirt}" stroke="${INK}" stroke-width="2"/>`:""}
+${has("pearls")?pearls:""}
+${has("headphones")?`<path d="M33 71Q50 86 67 71" stroke="${INK}" stroke-width="4" fill="none"/><rect x="27" y="64" width="10" height="13" rx="4.5" fill="#5df2ff" stroke="${INK}" stroke-width="2"/><rect x="63" y="64" width="10" height="13" rx="4.5" fill="#5df2ff" stroke="${INK}" stroke-width="2"/>`:""}
+<ellipse cx="31.5" cy="47" rx="4" ry="5.5" fill="${Sk}" stroke="${INK}" stroke-width="2"/><ellipse cx="68.5" cy="47" rx="4" ry="5.5" fill="${Sk}" stroke="${INK}" stroke-width="2"/>
+${has("earrings")?`<circle cx="31" cy="55" r="2.5" fill="#ffd23f" stroke="${INK}" stroke-width=".9"/><circle cx="69" cy="55" r="2.5" fill="#ffd23f" stroke="${INK}" stroke-width=".9"/>`:""}
+<ellipse cx="50" cy="45" rx="19" ry="22" fill="${Sk}" stroke="${INK}" stroke-width="2"/>
+${top}
+<path d="M38.5 37.5Q43 35 47 37.5M53 37.5Q57 35 61.5 37.5" stroke="${p.brow||H}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="43" cy="45" r="2.7" fill="${INK}"/><circle cx="57" cy="45" r="2.7" fill="${INK}"/><circle cx="43.9" cy="44.1" r=".95" fill="#fff"/><circle cx="57.9" cy="44.1" r=".95" fill="#fff"/>
+<path d="M50 47Q47.8 52 51 52.5" stroke="rgba(0,0,0,.3)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<circle cx="37" cy="53" r="3.6" fill="#ff6b6b" opacity=".3"/><circle cx="63" cy="53" r="3.6" fill="#ff6b6b" opacity=".3"/>
+${mouth}
+${p.gl?`<g stroke="${INK}" stroke-width="2" fill="rgba(255,255,255,.2)"><rect x="35.5" y="40" width="14" height="10.5" rx="4.5"/><rect x="50.5" y="40" width="14" height="10.5" rx="4.5"/></g>`:""}
+${p.beard?`<path d="M31.5 50Q33 69 50 69Q67 69 68.5 50Q64 61 50 61.5Q36 61 31.5 50Z" fill="${H}"/>`:""}
+${has("beanie")?`<path d="M29 41Q28 12 50 12Q72 12 71 41Z" fill="${hc}" stroke="${INK}" stroke-width="2"/><rect x="27" y="34" width="46" height="9" rx="4" fill="${hc}" stroke="${INK}" stroke-width="2"/><rect x="28" y="35" width="44" height="7" rx="3" fill="rgba(0,0,0,.18)"/><circle cx="50" cy="11" r="4.5" fill="#ffd23f" stroke="${INK}" stroke-width="2"/>`:""}
+${has("headset")?`<path d="M29.5 46Q28 14 50 14Q72 14 70.5 46" stroke="${INK}" stroke-width="3" fill="none"/><rect x="25" y="41" width="8" height="13" rx="3.5" fill="${INK}"/><path d="M29 53Q31 61 42 60.5" stroke="${INK}" stroke-width="2" fill="none"/><circle cx="43" cy="60.5" r="2.3" fill="${INK}"/>`:""}
+${has("phone")?`<rect x="64" y="36" width="11" height="20" rx="3" fill="${INK}" transform="rotate(14 69.5 46)"/><rect x="66" y="39" width="7" height="13" rx="1.5" fill="#5df2ff" transform="rotate(14 69.5 46)"/><ellipse cx="70" cy="58" rx="6.5" ry="5.5" fill="${Sk}" stroke="${INK}" stroke-width="1.6"/>`:""}
+</svg>`;
+};
+const hero=ks=>`<div class="grp">${ks.map(k=>face(P[k])).join("")}</div>`;
+
+// ---------- partita ----------
+const newRun=(lv,path)=>{
+ const g={lv,path:path||null,b:{c:50,t:50,b:50,s:50},day:1,deck:[],f:{},cur:-1,end:null,jo:[]};
+ g.deck=shuffle(pool(g));g.cur=g.deck.shift();
+ S.run=g;S.scr="play";PR.games++;saveP();render();pop();
+};
+const next=g=>{if(!g.deck.length)g.deck=shuffle(pool(g));g.cur=g.deck.shift()};
+const give=(k,why)=>{const g=G();if(g.jo.length>=MAXJ){toast("Hai già 3 jolly in tasca");return}g.jo.push(k);toast((why||"Jolly ottenuto")+": "+jFull(k))};
+const useJ=i=>{
+ const g=G(),k=g&&g.jo[i];if(!k||g.end||busy)return;
+ const v=g.b[k];g.b[k]=v>50?Math.max(50,v-20):Math.min(50,v+20);
+ g.jo.splice(i,1);buzz();render();flash(k,g.b[k]>v);
+ toast(jFull(k)+": "+lbl(k).toLowerCase()+" più in equilibrio");
+};
+const choose=side=>{
+ const g=G(),c=C[g.cur],o=(side<0?c.l:c.r)[1];
+ K.forEach(k=>{const v=o[k];if(!v)return;g.b[k]=Math.max(0,Math.min(100,g.b[k]+v));flash(k,v>0)});
+ if(o.f&&!g.f[o.f]){g.f[o.f]=1;C.forEach((x,i)=>{if(x.after==o.f&&fits(x,g))g.deck.splice(1+Math.floor(Math.random()*3),0,i)})}
+ g.day++;
+ const len=LV[g.lv-1].days;
+ for(const k of K){if(g.b[k]<=0){g.end=k+"0";break}if(g.b[k]>=100){g.end=k+"1";break}}
+ if(!g.end&&g.day>len)g.end="win";
+ if(g.end){
+  PR.seen[g.lv+"-"+g.end]=1;
+  PR.best[g.lv]=Math.max(PR.best[g.lv]||0,g.end=="win"?len:g.day-1);
+  if(g.end=="win")PR.unl=Math.max(PR.unl,Math.min(LV.length,g.lv+1));
+  saveP();return;
+ }
+ if(o.j)give(o.j);
+ else if((g.day-1)%10==0)give(K[Math.floor(Math.random()*4)],`Giorno ${g.day-1} superato, jolly in regalo`);
+ next(g);
+};
+const go=side=>{
+ const g=G();
+ if(busy||S.scr!="play"||!g||g.end)return;busy=true;
+ card.style.transition="";
+ card.style.transform=`translateX(${side*130}%) rotate(${side*18}deg)`;card.style.opacity="0";
+ setTimeout(()=>{
+  choose(side);buzz();
+  card.style.transition="none";card.style.transform="";card.style.opacity="";
+  render();pop();
+  requestAnimationFrame(()=>{card.style.transition="";busy=false});
+ },220);
+};
+const share=()=>{
+ const g=G();if(!g||!g.end)return;
+ const len=LV[g.lv-1].days,n=g.end=="win"?len:g.day-1;
+ const txt=`The Agency, livello ${g.lv} (${ttl(g.lv,g.path)}): ${n} giorni su ${len}. Finale: «${E[g.lv][g.end][1]}». Finali scoperti: ${seenN()} su ${ENDN}.`;
+ try{navigator.clipboard.writeText(txt).then(()=>toast("Risultato copiato, incollalo dove vuoi"),()=>toast("Copia non riuscita"))}catch(e){toast("Copia non riuscita")}
+};
+
+// ---------- schermate ----------
+const dots=side=>{
+ const g=G(),c=g&&S.scr=="play"&&!g.end?C[g.cur]:null,o=side&&c?(side<0?c.l:c.r)[1]:{};
+ K.forEach(k=>{const v=o[k]||0;$("s-"+k).querySelector(".dot").className="dot"+(v?(Math.abs(v)>10?" big":" sm"):"")});
+};
+const showPick=dx=>{
+ const p=$("pick"),g=G();if(!p||S.scr!="play"||!g||g.end)return;
+ const side=Math.abs(dx)>12?Math.sign(dx):0,c=C[g.cur];
+ p.textContent=side?(side<0?c.l[0]:c.r[0]):"";
+ p.className=side<0?"l":"";
+ p.style.opacity=side?Math.min(1,Math.abs(dx)/80):0;
+ p.style.transform=`rotate(${side*-3}deg)`;
+ dots(side);
+};
+const SCR={
+ home(){
+  const g=G(),cont=g&&!g.end,u=PR.unl;
+  card.className="menu";
+  card.innerHTML=`<div class="por" style="background-color:#ffd23f">${hero(["giulia","franca","marco"])}</div><div class="txt"><h2>Sopravvivi all'agenzia</h2><p>Cinque livelli, da stagista a fondatore. Ogni carta è una scelta, ogni scelta ha un prezzo.</p>${cont?`<button class="big" type="button" data-act="resume">Continua: livello ${g.lv}, giorno ${g.day}</button>`:`<button class="big" type="button" data-act="intro" data-l="${u}">Gioca: livello ${u}, ${LV[u-1].t}</button>`}<div class="row"><button class="sm" type="button" data-act="levels">Carriera</button><button class="sm" type="button" data-act="board">Finali ${seenN()}/${ENDN}</button></div></div>`;
+ },
+ levels(){
+  card.className="menu list";
+  card.innerHTML=`<div class="txt"><h2>Carriera</h2><p>Supera un livello per sbloccare il successivo. Puoi rigiocare quelli già sbloccati.</p>${LV.map((d,i)=>{const n=i+1,ok=n<=PR.unl,b=PR.best[n]||0,lab=d.paths?`${d.t}: due strade`:d.t;return `<button class="lvrow" type="button" ${ok?`data-act="intro" data-l="${n}"`:"disabled"}><span class="num">${n}</span><span><b>${lab}</b><small>${ok?(b?`Record: ${b} giorni su ${d.days}`:`${d.days} giorni da superare`):`Bloccato: supera il livello ${n-1}`}</small></span></button>`}).join("")}<button class="sm wide" type="button" data-act="home">Indietro</button></div>`;
+ },
+ board(){
+  card.className="menu list";
+  card.innerHTML=`<div class="txt"><h2>Bacheca dei finali</h2><p class="rec">${seenN()} su ${ENDN} scoperti, ${PR.games} partite giocate</p>${LV.map((d,i)=>{const n=i+1;return `<h3>Livello ${n}: ${d.t}</h3><div class="chips">${ORD.map(k=>{const s=PR.seen[n+"-"+k];return `<span class="chip${s?" on":""}${k=="win"?" w":""}">${s?E[n][k][1]:"???"}</span>`}).join("")}</div>`}).join("")}<div class="row"><button class="sm" type="button" data-act="home">Indietro</button><button class="sm" type="button" data-act="reset">${S.confirm?"Sicuro? Tocca ancora":"Azzera progressi"}</button></div></div>`;
+ },
+ intro(){
+  const n=S.sel,d=LV[n-1];
+  card.className="menu";
+  card.innerHTML=`<div class="por" style="background-color:${LVBG[n-1]}">${hero(d.hero)}</div><div class="txt"><h2>Livello ${n}: ${d.t}</h2><p>${d.intro}</p>${d.paths?`<div class="row"><button class="big" type="button" data-act="start" data-p="cre">${d.paths.cre}</button><button class="big" type="button" data-act="start" data-p="acc">${d.paths.acc}</button></div>`:`<button class="big" type="button" data-act="start">Inizia: ${d.days} giorni</button>`}<button class="sm wide" type="button" data-act="home">Menu</button></div>`;
+ },
+ play(){
+  const g=G();
+  if(!g){S.scr="home";return SCR.home()}
+  if(g.end)return SCR.end(g);
+  const c=C[g.cur],p=P[c.w];
+  card.className=c.ev?"ev":"";
+  card.innerHTML=`<div class="por" style="background-color:${p.bg}">${face(p)}<span id="pick"></span>${c.ev?`<span class="tag">Evento</span>`:""}</div><div class="txt"><div class="who"><b>${p.n}</b><small>${p.r}</small></div><p>${c.x}</p></div>`;
+  Lb.innerHTML=`<i>\u2190</i> ${c.l[0]}`;Rb.innerHTML=`${c.r[0]} <i>\u2192</i>`;
+  ch.hidden=false;
+ },
+ end(g){
+  const [w,t,x,st]=E[g.lv][g.end],p=P[w],len=LV[g.lv-1].days,win=g.end=="win",n=win?len:g.day-1;
+  card.className="menu";
+  card.innerHTML=`<div class="por" style="background-color:${p.bg}">${face(p)}<span class="stamp${win?" win":""}">${st}</span></div><div class="txt"><h2>${t}</h2><p>${x}</p><div class="rec">${n} giorni su ${len}. Record ${PR.best[g.lv]||0}. Finali ${seenN()}/${ENDN}.</div>${win&&g.lv<LV.length?`<button class="big" type="button" data-act="intro" data-l="${g.lv+1}">Vai al livello ${g.lv+1}: ${LV[g.lv].t}</button>`:win?`<button class="big" type="button" data-act="board">Guarda la bacheca</button>`:`<button class="big" type="button" data-act="retry">Riprova il livello</button>`}<div class="row"><button class="sm" type="button" data-act="share">Copia risultato</button><button class="sm" type="button" data-act="home">Menu</button></div></div>`;
+ }
+};
+const render=()=>{
+ const g=G(),play=S.scr=="play"&&g&&!g.end;
+ $("lvt").textContent=S.scr=="play"&&g?`Livello ${g.lv}: ${ttl(g.lv,g.path)}`:"Menu";
+ $("day").textContent=S.scr=="play"&&g?Math.min(g.day,LV[g.lv-1].days):"–";
+ $("dlen").textContent=S.scr=="play"&&g?"su "+LV[g.lv-1].days:"giorni";
+ const bars=g?g.b:{c:50,t:50,b:50,s:50};
+ K.forEach(k=>{
+  $("k-"+k).innerHTML=icon(k);
+  const el=$("s-"+k),v=bars[k];
+  el.querySelector(".lvl").style.transform=`scaleY(${v/100})`;
+  el.classList.toggle("danger",!!play&&(v<=20||v>=80));
+  el.querySelector(".lab").textContent=lbl(k);
+ });
+ const jo=$("jo");
+ jo.style.display=play?"":"none";
+ jo.innerHTML=[0,1,2].map(i=>{const k=g&&g.jo[i];return k?`<button type="button" class="jk" data-act="jolly" data-i="${i}" aria-label="Usa il jolly ${jFull(k)}"><svg viewBox="0 0 24 24">${icon(k)}</svg>${jShort(k)}</button>`:`<span class="je">Jolly</span>`}).join("");
+ ch.hidden=true;
+ dots(0);
+ (SCR[S.scr]||SCR.home)();
+};
+
+// ---------- azioni ----------
+const act=(a,d)=>{
+ if(busy)return;
+ if(a!="reset")S.confirm=false;
+ if(a=="jolly")return useJ(+d.i);
+ if(a=="share")return share();
+ if(a=="start")return newRun(S.sel,d.p);
+ if(a=="retry"){const g=G();return newRun(g.lv,g.path)}
+ if(a=="intro"){S.sel=+d.l;S.scr="intro"}
+ else if(a=="resume")S.scr="play";
+ else if(a=="reset"){if(!S.confirm)S.confirm=true;else{PR=fresh();saveP();S.confirm=false;S.run=null;S.scr="home";toast("Progressi azzerati")}}
+ else S.scr=a;
+ render();pop();
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled)act(b.dataset.act,b.dataset)});
+card.addEventListener("pointerdown",e=>{const g=G();if(S.scr!="play"||!g||g.end||busy||e.target.closest("button"))return;drag={x:e.clientX,dx:0};card.setPointerCapture(e.pointerId);card.style.transition="none";card.classList.remove("in")});
+card.addEventListener("pointermove",e=>{if(!drag)return;drag.dx=e.clientX-drag.x;card.style.transform=`translateX(${drag.dx}px) rotate(${drag.dx/18}deg)`;showPick(drag.dx)});
+const release=()=>{if(!drag)return;const dx=drag.dx;drag=null;card.style.transition="";if(Math.abs(dx)>80)go(Math.sign(dx));else{card.style.transform="";showPick(0)}};
+card.addEventListener("pointerup",release);card.addEventListener("pointercancel",release);
+[[Lb,-1],[Rb,1]].forEach(([b,s])=>{
+ b.addEventListener("click",()=>go(s));
+ b.addEventListener("pointerenter",e=>{if(e.pointerType=="mouse")showPick(s*91)});
+ b.addEventListener("pointerleave",()=>showPick(0));
+ b.addEventListener("focus",()=>showPick(s*91));b.addEventListener("blur",()=>showPick(0));
+});
+addEventListener("keydown",e=>{if(e.key=="ArrowLeft")go(-1);else if(e.key=="ArrowRight")go(1)});
+
+const start=d=>{
+ S=d&&d.scr?d:{scr:"home",run:null};
+ render();pop();
+ window.claude?.hot?.snapshot?.(()=>S);
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
