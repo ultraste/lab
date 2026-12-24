@@ -8,3 +8,4 @@ Giochi, prototipi ed esperimenti pubblicati con GitHub Pages.
 - [SEEN](seen/): arcade op art. Fatti notare, poi allineati allo sfondo e sparisci.
 - [NADA](nada/): arcade di architettura. Lancia muri, chiudi il vuoto e affittalo.
 - [DRIP](drip/): disegna una linea per turno, poi piove. Ogni rimbalzo alza il prezzo del quadro, che a fine partita si firma e si vende.
+- [DRIP Mondi](drip-mondi/): DRIP con le sale da sbloccare. Impressionismo e Astrattismo, gli altri movimenti sono in allestimento.
