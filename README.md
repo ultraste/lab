@@ -9,3 +9,4 @@ Giochi, prototipi ed esperimenti pubblicati con GitHub Pages.
 - [NADA](nada/): arcade di architettura. Lancia muri, chiudi il vuoto e affittalo.
 - [DRIP](drip/): disegna una linea per turno, poi piove. Ogni rimbalzo alza il prezzo del quadro, che a fine partita si firma e si vende.
 - [DRIP Mondi](drip-mondi/): DRIP con sei sale da sbloccare: La linea, Impressionismo, Puntinismo, Cubismo, Astrattismo, Surrealismo. Ogni sala ha la sua regola.
+- [AHIA](ahia/): arcade a un dito in bianco e nero. Incastra i tuoi spilli con quelli degli altri, stringi, lascia in tempo. Si può anche mandare un abbraccio con un link: il messaggio si legge solo abbracciando.
