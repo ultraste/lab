@@ -405,32 +405,25 @@ function pour3(b){return{b,drops:[],t:0,sent:0,total:Math.round(b.n*(b.src.lengt
 const gira=(d,f)=>{d.a=f.a};
 /* la goccia ha uno sterzo: curva verso la freccia della scheggia in cui si trova, non scatta e non si ferma mai.
    se due frecce si scontrano serpeggia lungo il taglio. quando e' stanca cade dritta e esce da sotto */
-const RAG=4.2,LARG=27,ORLO=2.1,avv=a=>{a=(a+Math.PI)%(Math.PI*2);return(a<0?a+Math.PI*2:a)-Math.PI};
-/* i binari di una scheggia: rette nel suo verso, una ogni 27 circa di larghezza. s = distanza dall'origine, t0-t1 = inizio e fine dentro la scheggia.
-   sono le stesse righe che si vedono sul quadro: le punte e le frecce usano questi numeri, quindi non possono essere sfalsate */
-function binari(f){if(f.bn&&f.bn.a===f.a&&f.bn.p===f.p)return f.bn;const p=f.p,ux=Math.cos(f.a),uy=Math.sin(f.a),S=p.map(q=>q[1]*ux-q[0]*uy),Q=p.map(q=>q[0]*ux+q[1]*uy),lo=Math.min(...S),hi=Math.max(...S),n=Math.max(1,Math.round((hi-lo)/LARG)),L=[];
- for(let i=0;i<n;i++){const s=lo+(hi-lo)*(i+.5)/n;let a=1e9,b=-1e9;for(let j=0;j<p.length;j++){const k=(j+1)%p.length,c=S[j]-s,e=S[k]-s;if(c*e<=0&&c!==e){const t=Q[j]+(Q[k]-Q[j])*c/(c-e);if(t<a)a=t;if(t>b)b=t}}if(b>a)L.push({s,t0:a,t1:b})}
- return f.bn={a:f.a,p,ux,uy,L}}
-/* entrando si sceglie il binario piu vicino. contromano o strisciando sul bordo nessuno: si serpeggia come prima */
-function aggancia(d,f){d.ln=null;d.al=d.sb=0;if(!f||f.r||d.giu||Math.abs(avv(f.a-d.a))>2.2)return;const b=binari(f),x=(d.y<4&&d.s0!=null?d.s0:d.x)+Math.cos(d.a)*3,y=d.y+Math.sin(d.a)*3,s=y*b.ux-x*b.uy;let m=1e9;for(const l of b.L){const q=Math.abs(l.s-s);if(q<m){m=q;d.ln=l.s}}}
+const RAG=4.6,avv=a=>{a=(a+Math.PI)%(Math.PI*2);return(a<0?a+Math.PI*2:a)-Math.PI};
 function step3(w,d,h,ev){const b=w.b;d.age+=h;if(d.age>30){d.dead=1;return}if(d.age>15)d.giu=1;const V=CV*b.fast*(d.giu?1.35:1)*h;
  if(d.orb){const o=d.orb;o.g+=V/o.f.r;const a=o.a0+o.g,z=Math.min(1,o.g/.5),r=o.f.r*(1-.28*z);d.x=o.f.x+Math.cos(a)*r;d.y=o.f.y+Math.sin(a)*r;if(o.g>o.nx){o.nx+=1.5708;paga(w,d,o.f,ev)}if(o.g>7.85||d.giu){d.a=a+1.5708;d.skip=o.f.id;d.st=w.t+.5;d.orb=null;d.f=null}return}
  if(d.up>0){d.up-=V*1.3;d.y-=V*1.3;d.a=-Math.PI/2;if(d.y<1){d.y=1;d.up=0}if(d.up<=0)d.f=null;return}
  /* sterzo */
- let tg=d.giu?Math.PI/2:d.f&&!d.f.r?d.f.a:Math.PI/2;if(!d.giu&&d.ln!=null&&d.f&&!d.f.r){const z=((d.y*Math.cos(tg)-d.x*Math.sin(tg))-d.ln)*.32;tg-=z>1?1:z<-1?-1:z}else if(!d.giu&&d.f&&!d.f.r&&!d.sb){if(Math.abs(avv(tg-d.a))<.25){d.al=(d.al||0)+V;if(d.al>6)aggancia(d,d.f)}else d.al=0}let D=avv(tg-d.a);if(Math.abs(D)>2.6&&d.sn)D=Math.abs(D)*d.sn;const W=V/RAG;d.a+=Math.abs(D)<W?D:Math.sign(D)*W;
+ const tg=d.giu?Math.PI/2:d.f&&!d.f.r?d.f.a:Math.PI/2;let D=avv(tg-d.a);if(Math.abs(D)>2.6&&d.sn)D=Math.abs(D)*d.sn;const W=V/RAG;d.a+=Math.abs(D)<W?D:Math.sign(D)*W;
  let x=d.x+Math.cos(d.a)*V,y=d.y+Math.sin(d.a)*V;
  if(w.bar&&Math.abs(y-w.bar.y)<1.6&&Math.sin(d.a)>0&&w.t-(d.bt||-1)>.5&&!d.giu){d.bt=w.t;d.up=26;paga(w,d,{id:-9},ev);return}
  if(y>150.5){d.dead=1;return}
  /* i bordi: ci si scorre sopra, sempre alla stessa velocita */
- if(x<ORLO||x>100-ORLO||y<.6){if(b.open&&(x<.6||x>99.4)){d.dead=1;return}if(!b.open&&(x<ORLO||x>100-ORLO)){const q=Math.sin(d.a);if(Math.abs(Math.cos(d.a))>.35){d.ln=null;d.sb=1}x=x<ORLO?ORLO:100-ORLO;y=d.y+(q<-.12?-1:1)*V}if(y<.6){const q=Math.cos(d.a);y=.6;x=Math.min(99.4,Math.max(.6,d.x+(Math.abs(q)>.12?Math.sign(q):d.x<50?1:-1)*V))}}
+ if(x<.6||x>99.4||y<.6){if(b.open&&(x<.6||x>99.4)){d.dead=1;return}if(x<.6||x>99.4){const q=Math.sin(d.a);x=x<.6?.6:99.4;y=d.y+(q<-.12?-1:1)*V}if(y<.6){const q=Math.cos(d.a);y=.6;x=Math.min(99.4,Math.max(.6,d.x+(Math.abs(q)>.12?Math.sign(q):d.x<50?1:-1)*V))}}
  if(Math.abs(x-d.x)+Math.abs(y-d.y)<V*.3){d.rest=(d.rest||0)+h;if(d.rest>.12)d.giu=1}else d.rest=0;
  d.x=x;d.y=y;let f=null;for(let i=b.o.length-1;i>=0&&!f;i--){const o=b.o[i];if(o.id===d.skip&&w.t<d.st)continue;if(o.r?Math.hypot(x-o.x,y-o.y)<o.r:dentro(o.p,x,y))f=o}if(!f){if(d.f&&!d.f.r&&b.f.includes(d.f)&&dentro(d.f.p,x,y))f=d.f;else f=b.f.find(q=>dentro(q.p,x,y))||d.f}
- if(!f||f===d.f)return;const g=d.f;d.f=f;aggancia(d,f);if(!g){return}paga(w,d,f,ev);if(d.giu)return;if(f.r){d.orb={f,a0:Math.atan2(y-f.y,x-f.x),g:0,nx:1.5708};return}
+ if(!f||f===d.f)return;const g=d.f;d.f=f;if(!g){return}paga(w,d,f,ev);if(d.giu)return;if(f.r){d.orb={f,a0:Math.atan2(y-f.y,x-f.x),g:0,nx:1.5708};return}
  /* da che parte curvare quando la freccia nuova e' contraria: dove vanno insieme le due, di solito in giu */
  let tx=Math.cos(g.r?d.a:g.a)+Math.cos(f.a),ty=Math.sin(g.r?d.a:g.a)+Math.sin(f.a);if(Math.hypot(tx,ty)<.25){tx=0;ty=1}const c=Math.cos(d.a)*ty-Math.sin(d.a)*tx;d.sn=c>=0?1:-1}
 /* ogni scheggia paga tre volte la stessa goccia, poi la goccia si stanca */
 function paga(w,d,f,ev){d.n++;w.hits++;const v=d.v||(d.v={}),k=f.r?f.id+'o'+(d.n>>2):f.id;v[k]=(v[k]||0)+1;if(v[k]>3){d.st2=(d.st2||0)+1;if(d.st2>2)d.giu=1;return}d.m++;const p=d.m*(f.x2?2:1);w.pts+=p;if(d.m>w.m)w.m=d.m;if(ev)ev(f,d,p);if(d.n>=CLIFE*2)d.giu=1}
-function tick3(w,h,ev){while(w.sent<w.total&&w.t>=w.next){const i=w.sent,x=w.b.src[i%w.b.src.length]+(i?(hash(i,5)-.5)*2.6:0);w.drops.push({x,s0:w.b.src[i%w.b.src.length],y:.7,a:Math.PI/2,m:0,n:0,age:0,id:i,f:null,dead:0,p1:0,p2:0,pen:0});w.sent++;w.next+=w.b.src.length>1?.12:.16}for(const d of w.drops)if(!d.dead)step3(w,d,h,ev);w.t+=h;return w.sent>=w.total&&!w.drops.some(d=>!d.dead)}
+function tick3(w,h,ev){while(w.sent<w.total&&w.t>=w.next){const i=w.sent,x=w.b.src[i%w.b.src.length]+(i?(hash(i,5)-.5)*2.6:0);w.drops.push({x,y:.7,a:Math.PI/2,m:0,n:0,age:0,id:i,f:null,dead:0,p1:0,p2:0,pen:0});w.sent++;w.next+=w.b.src.length>1?.12:.16}for(const d of w.drops)if(!d.dead)step3(w,d,h,ev);w.t+=h;return w.sent>=w.total&&!w.drops.some(d=>!d.dead)}
 function ghost3(b,pl,T){const q=cloneC(b);if(pl)applica(q,pl);const w=pour3(q);w.total=1;const P=[],B=[];let it=0;while(!tick3(w,1/120,(f,d)=>{B.push(d.x,d.y)})&&it++<120*T){const d=w.drops[0];if(d&&it%2)P.push(d.x,d.y)}return{pts:w.pts,P,B,n:w.hits}}
 function toss3(w,x,y,R){let n=0;for(const d of w.drops)if(!d.dead&&Math.hypot(d.x-x,d.y-y)<R){d.orb=null;d.up=38;d.f=null;d.giu=0;d.st2=0;d.age=Math.min(d.age,9);n++}return n}
 
@@ -1164,11 +1157,8 @@ function cane(c,L,t){const h=L.hot||0,D=S.w.drops;let a=0,b=-1,m=1e9;for(const d
 /* ================= SALA 3: CUBISMO ================= */
 const PO=(c,p)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()},forma=(c,f)=>{if(f.r){c.beginPath();c.arc(f.x,f.y,f.r,0,7)}else PO(c,f.p)};
 function freccia(c,x,y,a,l,col,al){c.save();c.globalAlpha=al;c.translate(x,y);c.rotate(a);c.lineCap=c.lineJoin='round';for(const[w,f]of[[2.3,'#f6ecd4'],[.95,col]]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(-l,0);c.lineTo(l,0);c.moveTo(l-2.7,-2.3);c.lineTo(l,0);c.lineTo(l-2.7,2.3);c.stroke()}c.restore()}
-/* la corrente: una riga sottile su ogni binario e le punte che ci scorrono sopra. le frecce viaggiano sugli stessi numeri */
-function corrente(c,b,f,t,al,col){const B=binari(f);if(area(f.p)<60)return;c.save();c.lineCap=c.lineJoin='round';const X=(l,q)=>q*B.ux-l.s*B.uy,Y=(l,q)=>q*B.uy+l.s*B.ux,su=b.o.some(o=>o!==f);
- B.L.forEach((l,i)=>{const n=l.t1-l.t0;if(n<9)return;const z=Math.min(2.1,.9+n*.03),sp=Math.min(19,Math.max(9,n/Math.max(1,Math.round(n/17)))),a=l.t0+1.6,e=l.t1-1.6;
-  c.globalAlpha=al*.34;c.strokeStyle='#f6ecd4';c.lineWidth=.42;c.beginPath();c.moveTo(X(l,a),Y(l,a));c.lineTo(X(l,e),Y(l,e));c.stroke();
-  for(let q=l.t0+(((t+i*.5)%1+1)%1)*sp;q<l.t1;q+=sp){const k=Math.min(q-l.t0-1,l.t1-q-1)/5;if(k<=0)continue;const x=X(l,q),y=Y(l,q);if(su&&facAt(b,x,y)!==f)continue;c.globalAlpha=al*Math.min(1,k);for(const[w,fi]of[[1.7,'#f6ecd4'],[.85,col]]){c.strokeStyle=fi;c.lineWidth=w;c.beginPath();for(const[u,v]of[[-z,-z*1.1],[z*.35,0],[-z,z*1.1]]){const g=x+u*B.ux-v*B.uy,h=y+u*B.uy+v*B.ux;u<0&&v<0?c.moveTo(g,h):c.lineTo(g,h)}c.stroke()}}});c.restore()}
+/* la corrente: tre punte che scorrono nel verso della scheggia, piu veloci quando piove */
+function corrente(c,f,t,al,col){const a=area(f.p),[x,y]=centro(f.p),l=Math.min(15,2.4+Math.sqrt(a)*.2),z=Math.min(2.6,1.1+Math.sqrt(a)*.025),n=a>420?3:a>160?2:1;c.save();c.translate(x,y);c.rotate(f.a);c.lineCap=c.lineJoin='round';for(let i=0;i<n;i++){const q=((t+i/n)%1+1)%1,X=(q*2-1)*l,k=Math.sin(q*Math.PI);c.globalAlpha=al*Math.min(1,k*1.7);for(const[w,fi]of[[1.9,'#f6ecd4'],[.95,col]]){c.strokeStyle=fi;c.lineWidth=w;c.beginPath();c.moveTo(X-z,-z*1.15);c.lineTo(X+z*.35,0);c.lineTo(X-z,z*1.15);c.stroke()}}c.restore()}
 const CU={fr:7.6,
  begin(){const r=seeded(S.seed+3),P=S.P3=TINTE[r()*TINTE.length|0];let i=r()*TIPI.length|0;if(!S.daily&&i===mem.lc)i=(i+1)%TIPI.length;mem.lc=i;const bg=r()*2|0,q={...TIPI[i],skin:['#e8b48c','#d99a6c','#9a6242','#f0c8a4'][r()*4|0],hair:['#3a2a24','#7a4a2a','#c8b48a','#1f1a20','#8f8a86'][r()*5|0],shirt:P[[4,5,bg?0:1][r()*3|0]],bg,eye:['#2f6f8f','#5a7a3a','#6a4a2a'][r()*3|0]};S.V=[volto(P,0,q),volto(P,1,q)];CU.nuovo();S.rq=seeded(S.seed+41);S.auto=T().rit+' '+TIPI[i][mem.lang]},
  nuovo(){S.b=newCub();S.b.marks=[];S.b.f[0].q={v:0,r:0,s:1,dx:0,dy:0,t:null,g:1.2};S.hot=new Map();S.gl=S.r=S.pl=S.g4=null;S.dirt=1},
@@ -1218,7 +1208,7 @@ const CU={fr:7.6,
  paint(t){const b=S.b,ik='#1f1a18',H=S.mode==='home',dr=S.mode==='draw'||S.mode==='pick',ac='#b5402a';
   for(const[k,v]of S.hot){const f=CU.trova(k);if(!f)continue;o.globalAlpha=Math.max(0,v)*(f.r?.34:.42*Math.min(1,(500/area(f.p))**.62));o.fillStyle='#fff6dc';forma(o,f);o.fill()}o.globalAlpha=1;
   if(S.gl){const q=cl(S.gl.t,0,1),e=1-(1-q)**3;for(const f of S.gl.N){if(!f.q&&!f.r)continue;o.save();if(S.gl.op){const z=q*q*(3-2*q);o.translate(f.da[0]*(1-z),f.da[1]*(1-z)-Math.sin(z*Math.PI)*9);o.globalAlpha=1;scheggia(o,f,S.V,S.P3)}else{o.translate(Math.cos(f.a)*-9*(1-e),Math.sin(f.a)*-9*(1-e));o.globalAlpha=1;scheggia(o,f,S.V,S.P3);o.globalAlpha=(1-e)*.7;o.fillStyle='#fff6dc';forma(o,f);o.fill()}o.restore()}o.globalAlpha=1}
-  if(dr||S.mode==='rain'||S.mode==='rub'){const al=dr?.8:.42,v=t*(calm?0:dr?.7:1.7);for(const f of b.f)corrente(o,b,f,v+f.id*.37,al,ik);for(const f of b.o)if(!f.r)corrente(o,b,f,v+f.id*.37,al,ik)}
+  if(dr||S.mode==='rain'||S.mode==='rub'){const al=dr?.95:.5,v=t*(calm?0:dr?.55:1.15);for(const f of b.f)if(area(f.p)>60)corrente(o,f,v+f.id*.37,al,ik);for(const f of b.o)if(!f.r)corrente(o,f,v+f.id*.37,al,ik)}
   if(H)rec();
   if(S.pl){const p=S.pl;for(const c of p.cuts||[]){o.fillStyle=ac;o.globalAlpha=.38;PO(o,c.new);o.fill();o.globalAlpha=1;o.strokeStyle=ac;o.lineWidth=1.2;o.lineJoin='round';o.stroke();const[x,y]=centro(c.new);freccia(o,x,y,c.a,5,ac,1)}for(const f of p.o||[]){o.fillStyle=ac;o.globalAlpha=.42;forma(o,f);o.fill();o.globalAlpha=1;o.strokeStyle=ac;o.lineWidth=1.2;o.stroke()}for(const[id,a]of p.flip||[]){const f=CU.trova(id);if(f){o.fillStyle=ac;o.globalAlpha=.38;PO(o,f.p);o.fill();const[x,y]=centro(f.p);freccia(o,x,y,a,7,ac,1);o.globalAlpha=1}}if(p.mir){const[x,y,a]=p.mir;o.strokeStyle=ac;o.lineWidth=1;o.setLineDash([2,2]);o.beginPath();o.moveTo(x-Math.cos(a)*18,y-Math.sin(a)*18);o.lineTo(x+Math.cos(a)*18,y+Math.sin(a)*18);o.stroke();o.setLineDash([])}}
   const G=S.g4||S.gh;if(G&&dr)strada(G,S.g4?'160,44,24':'31,26,24',t,S.g4?430:240);
