@@ -1,7 +1,7 @@
 {
  "name": "DRIP Mondi",
  "short_name": "DRIP Mondi",
- "description": "Una linea, tante sale.",
+ "description": "Una linea, sei sale.",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
