@@ -1,4 +1,4 @@
-const V="mondi-12",F="mondi-caratteri";
+const V="mondi-13",F="mondi-caratteri";
 const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 /* la copia nuova si installa solo se e' arrivata tutta: se un file manca resta al lavoro quella di prima */
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"no-cache"})))).then(()=>self.skipWaiting())));
